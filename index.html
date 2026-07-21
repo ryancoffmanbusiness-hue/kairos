@@ -104,6 +104,18 @@ input,textarea,select{width:100%;background:#253129;border:1px solid var(--line)
 .garden-entry .kind{color:var(--gold);font-size:.67rem;text-transform:uppercase;letter-spacing:.12em}
 .city-subtitle{font-family:Georgia,serif;color:#e5c993}
 @media(max-width:520px){.city-grid{grid-template-columns:1fr 1fr}.entry-gate h1{font-size:1.8rem}.entry-question{font-size:1.18rem}}
+.bottom-five{grid-template-columns:repeat(5,1fr)!important}
+.quick-fab{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin:-18px auto 0;background:#d8c7a3;color:#26352d;font-size:1.5rem;border:4px solid #1f2a24}
+.drawer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.drawer-item{padding:14px;border-radius:16px;background:#314239;border:1px solid #52645a;text-align:left}
+.health-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.health-item{background:#314239;border:1px solid #52645a;border-radius:14px;padding:10px}
+.health-item strong{display:block;font-size:.92rem}.health-item span{font-size:.68rem;color:#c0b8a8}
+.badge-warn{color:#d88f7d}.badge-ok{color:#9db3a4}
+.restore-item{padding:12px 0;border-bottom:1px solid #52645a}.restore-item:last-child{border:0}
+.mode-card.active{outline:2px solid #d8c7a3}
+.quick-sheet .btn{width:100%}
+
 .auth-gate{position:fixed;inset:0;z-index:250;background:linear-gradient(180deg,#1f2a24,#26352d);display:flex;align-items:center;justify-content:center;padding:20px}
 .auth-gate.hidden{display:none}.auth-box{width:min(460px,100%);background:#2a3730;border:1px solid #52645a;border-radius:24px;padding:22px}
 .auth-box h2{font-family:Georgia,serif;margin:7px 0 6px}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
@@ -390,7 +402,13 @@ input,textarea,select{width:100%;background:#253129;border:1px solid var(--line)
 </section>
 
 <section id="settingsView" class="view">
- <div class="section-head"><h3>Settings and data</h3><span>Cloud connected</span></div><div class="card" style="margin-bottom:11px"><div class="list-top"><div><strong>Supabase cloud</strong><div class="tiny" id="signedInEmail">Not signed in</div></div><div class="sync-pill"><span class="sync-dot" id="syncDot"></span><span id="syncStatus">Connecting…</span></div></div><button class="btn secondary" id="manualSync" style="width:100%;margin-top:10px">Sync now</button><button class="btn danger" id="signOutButton" style="width:100%;margin-top:8px">Sign out</button></div>
+ <div class="section-head"><h3>Settings and data</h3><span>Cloud connected</span></div>
+<div class="health-strip" style="margin-bottom:11px">
+  <div class="health-item"><strong id="healthCloud">—</strong><span>Cloud</span></div>
+  <div class="health-item"><strong id="healthPending">0</strong><span>Pending</span></div>
+  <div class="health-item"><strong id="healthBackup">—</strong><span>Last backup</span></div>
+</div>
+<div class="card" style="margin-bottom:11px"><div class="list-top"><div><strong>Supabase cloud</strong><div class="tiny" id="signedInEmail">Not signed in</div></div><div class="sync-pill"><span class="sync-dot" id="syncDot"></span><span id="syncStatus">Connecting…</span></div></div><div class="tiny" style="margin-top:10px">Every completed action saves instantly. Typed drafts are preserved locally while you write. Cloud sync runs automatically and again when the app closes.</div><button class="btn secondary" id="manualSync" style="width:100%;margin-top:10px">Sync now</button><button class="btn danger" id="signOutButton" style="width:100%;margin-top:8px">Sign out</button></div>
  <div class="card stack">
   <input id="nameInput" placeholder="Name or nickname">
   <button class="btn secondary" id="saveName">Save name</button>
@@ -400,23 +418,93 @@ input,textarea,select{width:100%;background:#253129;border:1px solid var(--line)
   <button class="btn danger" id="eraseData">Erase all data</button>
   <div class="tiny">For true cross-device sync, Face ID, notifications, and App Store distribution, this prototype would need a secure backend and native wrapper.</div>
  </div>
- <div class="card tiny" style="margin-top:11px">
+ 
+<div class="card" style="margin-top:11px">
+  <h3 style="margin-top:0">Restore points</h3>
+  <p class="tiny">KAIROS keeps recent local snapshots before major changes and manual backups.</p>
+  <button class="btn secondary" id="createRestore" style="width:100%">Create restore point</button>
+  <div id="restoreList"></div>
+</div>
+<div class="card" style="margin-top:11px">
+  <h3 style="margin-top:0">Trash</h3>
+  <p class="tiny">Deleted Garden, Goal, Rule, and archive items stay here until permanently removed.</p>
+  <div id="trashList"></div>
+</div>
+<div class="card" style="margin-top:11px">
+  <h3 style="margin-top:0">Seasonal mode</h3>
+  <select id="seasonMode">
+    <option value="">None</option>
+    <option>Wilderness</option>
+    <option>Fight Camp</option>
+    <option>Financial Reset</option>
+    <option>Career Transition</option>
+    <option>Travel Season</option>
+    <option>Creative Season</option>
+    <option>Sabbath</option>
+    <option>Recovery</option>
+  </select>
+  <textarea id="seasonNote" placeholder="What matters in this season?"></textarea>
+  <button class="btn secondary" id="saveSeason" style="width:100%">Save season</button>
+</div>
+<div class="card" style="margin-top:11px">
+  <h3 style="margin-top:0">Weekly review</h3>
+  <textarea id="weeklyWins" placeholder="Where was I faithful?"></textarea>
+  <textarea id="weeklyDrift" placeholder="Where did I drift, avoid, or overreach?"></textarea>
+  <textarea id="weeklyNext" placeholder="What matters next week?"></textarea>
+  <button class="btn secondary" id="saveWeekly" style="width:100%">Save weekly review</button>
+</div>
+<div class="card" style="margin-top:11px">
+  <h3 style="margin-top:0">Annual review</h3>
+  <textarea id="annualReview" placeholder="What did God teach me? What changed? What do I want to carry forward?"></textarea>
+  <button class="btn secondary" id="saveAnnual" style="width:100%">Save annual review</button>
+</div>
+<div class="card tiny" style="margin-top:11px">
   <strong>Safety:</strong> heavy or frequent alcohol use can cause dangerous withdrawal. Seek medical guidance instead of abruptly stopping alone. This application supports reflection and organization; it is not medical, addiction-treatment, legal, tax, or investment advice.
  </div>
 </section>
 </main>
 </div>
 
-<nav class="nav"><div class="nav-inner">
-<button class="active" data-view="todayView"><span>⌂</span>City</button>
-<button data-view="faithView"><span>✝</span>Sanctuary</button>
-<button data-view="battleView"><span>🛡</span>Forge</button>
-<button data-view="growthView"><span>⚒</span>Workshop</button>
-<button data-view="studyView"><span>⌘</span>Lyceum</button>
-<button data-view="gardenView"><span>❦</span>Garden</button>
+<nav class="nav"><div class="nav-inner bottom-five">
+<button class="active" data-view="todayView"><span>⌂</span>Today</button>
+<button id="cityButton"><span>◫</span>City</button>
+<button id="quickButton"><span class="quick-fab">＋</span>Quick</button>
 <button data-view="archiveView"><span>▣</span>Memento</button>
-<button data-view="ruleView"><span>☷</span>Rule</button>
+<button data-view="settingsView"><span>⚙</span>Settings</button>
 </div></nav>
+
+
+<div class="modal" id="cityModal"><div class="sheet">
+  <h3>Enter KAIROS</h3>
+  <div class="drawer-grid">
+    <button class="drawer-item city-jump" data-view="faithView"><strong>✝ Sanctuary</strong><div class="tiny">Prayer, Scripture, humility</div></button>
+    <button class="drawer-item city-jump" data-view="battleView"><strong>🛡 Forge</strong><div class="tiny">Sobriety, courage, training</div></button>
+    <button class="drawer-item city-jump" data-view="growthView"><strong>⚒ Workshop</strong><div class="tiny">Skills, goals, organization</div></button>
+    <button class="drawer-item city-jump" data-view="moneyView"><strong>◈ Steward's Hall</strong><div class="tiny">Money, assets, purchases</div></button>
+    <button class="drawer-item city-jump" data-view="worldView"><strong>△ Summit</strong><div class="tiny">Travel and adventure</div></button>
+    <button class="drawer-item city-jump" data-view="studyView"><strong>⌘ Lyceum</strong><div class="tiny">Lessons and study</div></button>
+    <button class="drawer-item city-jump" data-view="gardenView"><strong>❦ Garden</strong><div class="tiny">Beauty and relationships</div></button>
+    <button class="drawer-item city-jump" data-view="ruleView"><strong>☷ Rule of Life</strong><div class="tiny">Your guiding commitments</div></button>
+  </div>
+  <button class="btn secondary" id="closeCity" style="width:100%;margin-top:12px">Close</button>
+</div></div>
+
+<div class="modal" id="quickModal"><div class="sheet quick-sheet">
+  <h3>Quick Add</h3>
+  <select id="quickType">
+    <option value="journal">Journal thought</option>
+    <option value="urge">Urge</option>
+    <option value="prayer">Prayer</option>
+    <option value="garden">Garden memory</option>
+    <option value="expense">Expense note</option>
+    <option value="study">Study note</option>
+    <option value="travel">Travel moment</option>
+  </select>
+  <input id="quickTitle" placeholder="Title">
+  <textarea id="quickBody" placeholder="Write it here..."></textarea>
+  <button class="btn primary" id="saveQuick">Save</button>
+  <button class="btn secondary" id="closeQuick">Cancel</button>
+</div></div>
 
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 
@@ -425,13 +513,74 @@ input,textarea,select{width:100%;background:#253129;border:1px solid var(--line)
 const SUPABASE_URL="https://rlgzbofcshtidgvkdfnb.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJsZ3pib2Zjc2h0aWRndmtkZm5iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ2NjQxMjcsImV4cCI6MjEwMDI0MDEyN30.ZiWbvab1N6QTUXNvwSt7Za1nZYNhjbq0ffU9uZ_MEZo";
 const cloud=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-let cloudUser=null,cloudReady=false,cloudTimer=null,applyingCloud=false,authMode="signin";
+let cloudUser=null,cloudReady=false,cloudTimer=null,applyingCloud=false,authMode="signin",saveInFlight=false,pendingSave=false;
 function setSyncStatus(text,state=""){const s=document.getElementById("syncStatus"),d=document.getElementById("syncDot");if(s)s.textContent=text;if(d){d.className="sync-dot"+(state?" "+state:"")}}
-function scheduleCloudSave(){if(!cloudUser||!cloudReady||applyingCloud)return;clearTimeout(cloudTimer);setSyncStatus("Saving…");cloudTimer=setTimeout(saveCloudState,700)}
-async function saveCloudState(){if(!cloudUser||!cloudReady)return;setSyncStatus("Saving…");const {error}=await cloud.from("kairos_state").upsert({user_id:cloudUser.id,data:S,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(error){console.error(error);setSyncStatus("Sync failed","error")}else{setSyncStatus("Synced","ok")}}
-async function loadCloudState(user){setSyncStatus("Loading…");const {data,error}=await cloud.from("kairos_state").select("data,updated_at").eq("user_id",user.id).maybeSingle();if(error){console.error(error);setSyncStatus("Run SQL setup","error");return}applyingCloud=true;if(data?.data){S=merge(defaultState,data.data);localStorage.setItem("freedomOS",JSON.stringify(S));render()}else{await cloud.from("kairos_state").upsert({user_id:user.id,data:S,updated_at:new Date().toISOString()},{onConflict:"user_id"})}applyingCloud=false;cloudReady=true;setSyncStatus("Synced","ok")}
+function stateTime(obj){return new Date(obj?._updatedAt||0).getTime()||0}
+function markStateChanged(){S._updatedAt=new Date().toISOString()}
+function scheduleCloudSave(delay=500){
+ if(!cloudUser||!cloudReady||applyingCloud)return;
+ clearTimeout(cloudTimer);
+ setSyncStatus("Saving…");
+ cloudTimer=setTimeout(()=>saveCloudState(),delay);
+}
+async function saveCloudState(){
+ if(!cloudUser||!cloudReady)return;
+ if(saveInFlight){pendingSave=true;return}
+ saveInFlight=true;pendingSave=false;setSyncStatus("Saving…");
+ const snapshot=JSON.parse(JSON.stringify(S));
+ const {error}=await cloud.from("kairos_state").upsert({
+   user_id:cloudUser.id,
+   data:snapshot,
+   updated_at:snapshot._updatedAt||new Date().toISOString()
+ },{onConflict:"user_id"});
+ saveInFlight=false;
+ if(error){console.error(error);setSyncStatus("Sync failed","error")}
+ else {setSyncStatus("Synced","ok");const h=document.getElementById("healthCloud");if(h)h.textContent="Synced"};
+ if(pendingSave)saveCloudState();
+}
+async function loadCloudState(user){
+ setSyncStatus("Loading…");
+ const {data,error}=await cloud.from("kairos_state").select("data,updated_at").eq("user_id",user.id).maybeSingle();
+ if(error){console.error(error);setSyncStatus("Run SQL setup","error");return}
+ applyingCloud=true;
+ const localCopy=loadState();
+ const cloudCopy=data?.data?merge(defaultState,data.data):null;
+ const localUpdated=stateTime(localCopy);
+ const cloudUpdated=Math.max(stateTime(cloudCopy),new Date(data?.updated_at||0).getTime()||0);
+ if(!cloudCopy){
+   S=localCopy;
+   if(!S._updatedAt)markStateChanged();
+   localStorage.setItem("freedomOS",JSON.stringify(S));
+   cloudReady=true;
+   applyingCloud=false;
+   await saveCloudState();
+   return;
+ }
+ if(localUpdated>cloudUpdated){
+   S=localCopy;
+   localStorage.setItem("freedomOS",JSON.stringify(S));
+   cloudReady=true;
+   applyingCloud=false;
+   await saveCloudState();
+   return;
+ }
+ S=cloudCopy;
+ localStorage.setItem("freedomOS",JSON.stringify(S));
+ render();
+ applyingCloud=false;cloudReady=true;setSyncStatus("Synced","ok");
+}
 function showAuth(show){document.getElementById("authGate")?.classList.toggle("hidden",!show)}
-async function useSession(session){cloudUser=session?.user||null;if(cloudUser){showAuth(false);const em=document.getElementById("signedInEmail");if(em)em.textContent=cloudUser.email||"Signed in";await loadCloudState(cloudUser)}else{cloudReady=false;showAuth(true);setSyncStatus("Signed out")}}
+async function useSession(session){
+ cloudUser=session?.user||null;
+ if(cloudUser){
+   showAuth(false);
+   const em=document.getElementById("signedInEmail");
+   if(em)em.textContent=cloudUser.email||"Signed in";
+   await loadCloudState(cloudUser);
+ }else{
+   cloudReady=false;showAuth(true);setSyncStatus("Signed out");
+ }
+}
 const verses=[
  {ref:"Psalm 51:10",theme:"Renewal",text:"Create in me a clean heart, O God; and renew a right spirit within me."},
  {ref:"Galatians 5:16",theme:"Spirit over flesh",text:"Walk in the Spirit, and ye shall not fulfil the lust of the flesh."},
@@ -457,12 +606,12 @@ const defaultState={
  name:"",xp:0,xpLog:[],streaks:{nicotine:null,weed:null,alcohol:null,porn:null},resets:[],urges:[],
  dailyChecks:{},presence:{},faith:{},humility:[],wilderness:null,journals:{faith:[],battle:[],growth:[],money:[],travel:[]},
  skills:Object.fromEntries(skillDefs.map(s=>[s[0],{xp:0,last:null,sessions:[]}])),
- goals:[],fears:[],org:[],money:[],wishes:[],travel:[],archive:[],trackers:{electrical:[],piano:[],events:[],clients:[]},routines:{morning:"",evening:""},study:{xp:0,sessions:[],completed:[],notes:{stoicism:[],space:[],quantum:[],chess:[]},chessRating:400,chessPuzzles:[]},calling:{},garden:[],rule:["I seek God before seeking comfort.","I tell the truth, especially when it costs me.","I steward my body without worshipping it.","I pursue excellence without confusing it with worth.","I remain teachable and choose humility over recognition.","I love people more deeply than I manage systems.","I create beautiful things and remain present to God’s creation.","I do difficult things willingly, but I also rest without guilt.","I refuse pornography and substances that seek mastery over me.","I remember that my worth is received, not earned."]
+ goals:[],fears:[],org:[],money:[],wishes:[],travel:[],archive:[],trackers:{electrical:[],piano:[],events:[],clients:[]},routines:{morning:"",evening:""},study:{xp:0,sessions:[],completed:[],notes:{stoicism:[],space:[],quantum:[],chess:[]},chessRating:400,chessPuzzles:[]},calling:{},garden:[],rule:["I seek God before seeking comfort.","I tell the truth, especially when it costs me.","I steward my body without worshipping it.","I pursue excellence without confusing it with worth.","I remain teachable and choose humility over recognition.","I love people more deeply than I manage systems.","I create beautiful things and remain present to God’s creation.","I do difficult things willingly, but I also rest without guilt.","I refuse pornography and substances that seek mastery over me.","I remember that my worth is received, not earned."],trash:[],restorePoints:[],season:{mode:"",note:""},reviews:{weekly:[],annual:[]}
 };
 let S=load(),timer=300,timerInt=null;
 function load(){try{const x=JSON.parse(localStorage.getItem("freedomOS"));return merge(defaultState,x||{})}catch{return structuredClone(defaultState)}}
-function merge(a,b){const out={...a,...b};out.streaks={...a.streaks,...b.streaks};out.dailyChecks={...a.dailyChecks,...b.dailyChecks};out.presence={...a.presence,...b.presence};out.faith={...a.faith,...b.faith};out.journals={...a.journals,...b.journals};out.skills={...a.skills,...b.skills};out.trackers={...a.trackers,...(b.trackers||{})};out.routines={...a.routines,...(b.routines||{})};out.study={...a.study,...(b.study||{}),notes:{...a.study.notes,...(b.study?.notes||{})}};out.calling={...a.calling,...(b.calling||{})};out.garden=b.garden||a.garden;out.rule=b.rule||a.rule;return out}
-function save(){localStorage.setItem("freedomOS",JSON.stringify(S));render();scheduleCloudSave()}
+function merge(a,b){const out={...a,...b};out.streaks={...a.streaks,...b.streaks};out.dailyChecks={...a.dailyChecks,...b.dailyChecks};out.presence={...a.presence,...b.presence};out.faith={...a.faith,...b.faith};out.journals={...a.journals,...b.journals};out.skills={...a.skills,...b.skills};out.trackers={...a.trackers,...(b.trackers||{})};out.routines={...a.routines,...(b.routines||{})};out.study={...a.study,...(b.study||{}),notes:{...a.study.notes,...(b.study?.notes||{})}};out.calling={...a.calling,...(b.calling||{})};out.garden=b.garden||a.garden;out.rule=b.rule||a.rule;out.trash=b.trash||a.trash;out.restorePoints=b.restorePoints||a.restorePoints;out.season={...a.season,...(b.season||{})};out.reviews={weekly:b.reviews?.weekly||a.reviews.weekly,annual:b.reviews?.annual||a.reviews.annual};return out}
+function save(){markStateChanged();localStorage.setItem("freedomOS",JSON.stringify(S));render();scheduleCloudSave()}
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function dateKey(){return new Date().toISOString().slice(0,10)}
 function addXP(n,label){S.xp+=n;S.xpLog.push({n,label,date:new Date().toISOString()});}
@@ -487,7 +636,7 @@ function render(){
  const level=Math.floor(S.xp/250)+1;document.getElementById("levelLabel").textContent=`Level ${level} · ${S.xp%250}/250`;
  document.getElementById("totalXP").textContent=S.xp;
  document.getElementById("todayXP").textContent=S.xpLog.filter(x=>x.date.slice(0,10)===dateKey()).reduce((a,b)=>a+b.n,0);
- renderRealms();renderDaily();renderPresence();renderSobriety();renderSkills();renderFaith();renderWilderness();renderBattle();renderGoals();renderOrg();renderMoney();renderTravel();renderArchive();renderStudy();renderGarden();renderRule();renderCalling();renderJournals();
+ renderRealms();renderDaily();renderPresence();renderSobriety();renderSkills();renderFaith();renderWilderness();renderBattle();renderGoals();renderOrg();renderMoney();renderTravel();renderArchive();renderStudy();renderGarden();renderRule();renderCalling();renderSafety();renderJournals();
  document.getElementById("nameInput").value=S.name||"";
 }
 
@@ -576,6 +725,47 @@ function renderRule(){
  const el=document.getElementById("ruleList");
  if(el)el.innerHTML=(S.rule||[]).map((x,i)=>`<div class="rule-line"><div class="rule-number">${String(i+1).padStart(2,"0")}</div><div style="flex:1">${esc(x)}</div><button class="btn danger" onclick="removeRule(${i})">×</button></div>`).join("");
 }
+
+
+function createRestorePoint(label="Automatic snapshot"){
+ const snap={id:crypto.randomUUID(),label,date:new Date().toISOString(),data:JSON.parse(JSON.stringify(S))};
+ snap.data.restorePoints=[];
+ S.restorePoints.unshift(snap);
+ S.restorePoints=S.restorePoints.slice(0,10);
+ localStorage.setItem("freedomOS",JSON.stringify(S));
+}
+function moveToTrash(kind,item){
+ S.trash.unshift({id:crypto.randomUUID(),kind,item,date:new Date().toISOString()});
+}
+function renderSafety(){
+ const cloudEl=document.getElementById("healthCloud"),pendingEl=document.getElementById("healthPending"),backupEl=document.getElementById("healthBackup");
+ if(cloudEl)cloudEl.textContent=document.getElementById("syncStatus")?.textContent||"—";
+ if(pendingEl)pendingEl.textContent=pendingSave?1:0;
+ if(backupEl)backupEl.textContent=S.restorePoints?.[0]?new Date(S.restorePoints[0].date).toLocaleDateString():"None";
+ const r=document.getElementById("restoreList");
+ if(r)r.innerHTML=(S.restorePoints||[]).map((x,i)=>`<div class="restore-item"><strong>${esc(x.label)}</strong><div class="tiny">${new Date(x.date).toLocaleString()}</div><button class="btn secondary" onclick="restorePoint(${i})">Restore</button></div>`).join("")||'<div class="empty">No restore points yet.</div>';
+ const t=document.getElementById("trashList");
+ if(t)t.innerHTML=(S.trash||[]).map((x,i)=>`<div class="restore-item"><strong>${esc(x.kind)}</strong><div class="tiny">${new Date(x.date).toLocaleString()}</div><button class="btn secondary" onclick="restoreTrash(${i})">Restore</button><button class="btn danger" onclick="deleteTrash(${i})">Delete</button></div>`).join("")||'<div class="empty">Trash is empty.</div>';
+ if(document.getElementById("seasonMode"))seasonMode.value=S.season?.mode||"";
+ if(document.getElementById("seasonNote"))seasonNote.value=S.season?.note||"";
+}
+window.restorePoint=i=>{
+ if(!confirm("Restore this snapshot? Current unsaved changes will be replaced."))return;
+ const keep=S.restorePoints;
+ S=merge(defaultState,JSON.parse(JSON.stringify(keep[i].data)));
+ S.restorePoints=keep;
+ save();
+ showToast("Restore point loaded");
+};
+window.restoreTrash=i=>{
+ const x=S.trash[i];
+ if(x.kind==="Garden")S.garden.unshift(x.item);
+ else if(x.kind==="Goal")S.goals.unshift(x.item);
+ else if(x.kind==="Rule")S.rule.unshift(x.item);
+ else if(x.kind==="Memento")S.archive.unshift(x.item);
+ S.trash.splice(i,1);save();showToast("Item restored");
+};
+window.deleteTrash=i=>{if(confirm("Delete permanently?")){S.trash.splice(i,1);save()}};
 
 function renderDaily(){
  const items=["Prayer / Scripture","Clean room and reset space","Train or recover intentionally","Eat and hydrate with discipline","Complete one career-building action","No nicotine, weed, alcohol, or porn"];
@@ -722,9 +912,9 @@ skipGate.onclick=()=>entryGate.classList.add("hidden");
 document.querySelectorAll(".city-link").forEach(b=>b.onclick=()=>showView(b.dataset.view));
 addGarden.onclick=()=>{if(!gardenTitle.value.trim())return;S.garden.unshift({kind:gardenKind.value,title:gardenTitle.value,story:gardenStory.value,date:new Date().toISOString()});gardenTitle.value=gardenStory.value="";save();};
 gardenSearch.oninput=renderGarden;
-window.removeGarden=i=>{if(confirm("Remove this Garden entry?")){S.garden.splice(i,1);save()}};
+window.removeGarden=i=>{if(confirm("Move this Garden entry to Trash?")){moveToTrash("Garden",S.garden[i]);S.garden.splice(i,1);save()}};
 addRule.onclick=()=>{const text=ruleInput.value.trim();if(!text)return;S.rule.push(text);ruleInput.value="";save();};
-window.removeRule=i=>{if(confirm("Remove this statement from your Rule of Life?")){S.rule.splice(i,1);save()}};
+window.removeRule=i=>{if(confirm("Move this Rule statement to Trash?")){moveToTrash("Rule",S.rule[i]);S.rule.splice(i,1);save()}};
 
 
 signInTab.onclick=()=>{authMode="signin";signInTab.className="btn primary active";signUpTab.className="btn secondary";authSubmit.textContent="Sign in";authPassword.autocomplete="current-password";authMessage.textContent=""};
@@ -740,12 +930,58 @@ authSubmit.onclick=async()=>{
  else{authMessage.textContent="Success.";await useSession(result.data.session)}
 };
 signOutButton.onclick=async()=>{await saveCloudState();await cloud.auth.signOut();showAuth(true)};
-manualSync.onclick=async()=>{await saveCloudState();if(cloudUser)await loadCloudState(cloudUser)};
+manualSync.onclick=async()=>{markStateChanged();localStorage.setItem("freedomOS",JSON.stringify(S));await saveCloudState();showToast("KAIROS synced")};
 cloud.auth.getSession().then(({data})=>useSession(data.session));
 cloud.auth.onAuthStateChange((_event,session)=>{if((session?.user?.id||null)!==(cloudUser?.id||null))useSession(session)});
 
+const draftFields=["gratitude","humility","surrender","obedience","faithJournal","battleJournal","growthJournal","moneyJournal","travelJournal","gardenStory","ruleInput","reasons","checkinNote","morningRule","eveningRule"];
+function saveDrafts(){
+ const drafts={};
+ draftFields.forEach(id=>{const el=document.getElementById(id);if(el&&el.value)drafts[id]=el.value});
+ localStorage.setItem("kairosDrafts",JSON.stringify(drafts));
+}
+function restoreDrafts(){
+ try{
+   const drafts=JSON.parse(localStorage.getItem("kairosDrafts")||"{}");
+   Object.entries(drafts).forEach(([id,value])=>{const el=document.getElementById(id);if(el&&!el.value)el.value=value});
+ }catch{}
+}
+document.addEventListener("input",e=>{
+ if(e.target.matches("textarea,input[type='text'],input[type='number'],input[type='date'],input[type='datetime-local'],select"))saveDrafts();
+});
+document.addEventListener("change",saveDrafts);
+window.addEventListener("pagehide",()=>{saveDrafts();if(cloudUser&&cloudReady)saveCloudState()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){saveDrafts();if(cloudUser&&cloudReady)saveCloudState()}});
+setInterval(()=>{if(cloudUser&&cloudReady)saveCloudState()},30000);
+setTimeout(restoreDrafts,100);
+
+
+
+cityButton.onclick=()=>document.getElementById("cityModal").classList.add("open");
+closeCity.onclick=()=>document.getElementById("cityModal").classList.remove("open");
+document.querySelectorAll(".city-jump").forEach(b=>b.onclick=()=>{document.getElementById("cityModal").classList.remove("open");showView(b.dataset.view)});
+quickButton.onclick=()=>document.getElementById("quickModal").classList.add("open");
+closeQuick.onclick=()=>document.getElementById("quickModal").classList.remove("open");
+saveQuick.onclick=()=>{
+ const type=quickType.value,title=quickTitle.value.trim()||type,body=quickBody.value.trim();
+ if(!body){showToast("Write something first");return}
+ createRestorePoint("Before Quick Add");
+ if(type==="garden")S.garden.unshift({kind:"Quick memory",title,story:body,date:new Date().toISOString()});
+ else if(type==="urge"){S.urges.push({trigger:body,date:new Date().toISOString()});addXP(15,"Urge survived")}
+ else if(type==="travel")S.travel.unshift({type:"Moment",title,location:"",story:body,date:new Date().toISOString()});
+ else if(type==="study"){S.journals.growth.push({text:`${title}: ${body}`,date:new Date().toISOString()});addXP(5,"Study note")}
+ else if(type==="expense")S.journals.money.push({text:`${title}: ${body}`,date:new Date().toISOString()});
+ else if(type==="prayer")S.journals.faith.push({text:`${title}: ${body}`,date:new Date().toISOString()});
+ else S.journals.growth.push({text:`${title}: ${body}`,date:new Date().toISOString()});
+ quickTitle.value=quickBody.value="";document.getElementById("quickModal").classList.remove("open");save();showToast("Saved");
+};
+createRestore.onclick=()=>{createRestorePoint("Manual restore point");save();showToast("Restore point created")};
+saveSeason.onclick=()=>{S.season={mode:seasonMode.value,note:seasonNote.value};save();showToast("Season saved")};
+saveWeekly.onclick=()=>{S.reviews.weekly.unshift({date:new Date().toISOString(),wins:weeklyWins.value,drift:weeklyDrift.value,next:weeklyNext.value});weeklyWins.value=weeklyDrift.value=weeklyNext.value="";save();showToast("Weekly review saved")};
+saveAnnual.onclick=()=>{if(!annualReview.value.trim())return;S.reviews.annual.unshift({date:new Date().toISOString(),text:annualReview.value});annualReview.value="";save();showToast("Annual review saved")};
+
 saveName.onclick=()=>{S.name=nameInput.value.trim();save()}
-exportData.onclick=()=>{const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="KAIROS-backup.json";a.click();URL.revokeObjectURL(a.href)}
+exportData.onclick=()=>{createRestorePoint("Before export");const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="KAIROS-backup.json";a.click();URL.revokeObjectURL(a.href)}
 importData.onchange=async()=>{const file=importData.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());S=merge(defaultState,parsed);save();alert("Backup imported successfully.");}catch(e){alert("That backup could not be read.");}importData.value=""};eraseData.onclick=()=>{if(confirm("Erase every streak, entry, goal, financial item, and memory?")){localStorage.removeItem("freedomOS");S=structuredClone(defaultState);save()}}
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 render();
