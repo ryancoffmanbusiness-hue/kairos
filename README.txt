@@ -1,20 +1,12 @@
-FREEDOM ARCHIVE v4 — PRIVATE LIFE OS
+KAIROS v5 — THE LYCEUM
 
-Deep sage and beige edition.
+Added a Study section with Stoicism, Space, Quantum Physics, and Chess.
 
-Added:
-- Five realms: Spirit, Warrior, Craftsman, Stewardship, Adventurer
-- Personal life timeline
-- Prayer answered archive
-- Electrical apprenticeship tracker
-- Piano repertoire
-- Fight and race records
-- Kairos Visions projects
-- House/family/health/adventure milestones
-- Morning and evening rule
-- Searchable archive
-- Native roadmap for Face ID, iCloud, Apple Watch, widgets, voice, photos, and GPS
+DEPLOYING THE UPDATE
+1. Export a backup from your current app first.
+2. Replace the files in your existing GitHub repository with these files.
+3. Commit the changes.
+4. Vercel should redeploy automatically.
 
 IMPORTANT
-This package is still a browser-based prototype. It stores normal text data locally and can export a JSON backup.
-Reliable iCloud syncing, Face ID, audio, photos, widgets, notifications, and Apple Watch require a native Swift/SwiftUI iPhone application.
+This version still uses browser-local storage. Existing data is tied to the same deployed URL and browser storage. Export backups regularly until Supabase cloud sync is connected.

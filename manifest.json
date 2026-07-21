@@ -1,11 +1,11 @@
 {
-  "name": "Freedom Archive \u2014 Private Life OS",
-  "short_name": "Freedom",
+  "name": "KAIROS \u2014 Personal Rule of Life",
+  "short_name": "KAIROS",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#07100d",
-  "theme_color": "#07100d",
-  "description": "A private deep-sage Christian life archive for sobriety, spiritual formation, mastery, stewardship, family, craft, and adventure.",
+  "background_color": "#1f2a24",
+  "theme_color": "#1f2a24",
+  "description": "A private Christian life app for faith, sobriety, mastery, stewardship, travel, memory, and lifelong study.",
   "icons": [
     {
       "src": "icon-192.png",
