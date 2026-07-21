@@ -1,11 +1,11 @@
 {
-  "name": "KAIROS \u2014 Personal Rule of Life",
+  "name": "KAIROS \u2014 A Rule of Life",
   "short_name": "KAIROS",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#1f2a24",
   "theme_color": "#1f2a24",
-  "description": "A private Christian life app for faith, sobriety, mastery, stewardship, travel, memory, and lifelong study.",
+  "description": "A private Christian companion for spiritual formation, sobriety, mastery, stewardship, learning, relationships, adventure, and legacy.",
   "icons": [
     {
       "src": "icon-192.png",

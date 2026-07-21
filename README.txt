@@ -1,12 +1,27 @@
-KAIROS v5 — THE LYCEUM
+KAIROS v6 — THE CITY
 
-Added a Study section with Stoicism, Space, Quantum Physics, and Chess.
+Upload-ready package.
 
-DEPLOYING THE UPDATE
-1. Export a backup from your current app first.
-2. Replace the files in your existing GitHub repository with these files.
-3. Commit the changes.
-4. Vercel should redeploy automatically.
+New:
+- Opening ritual
+- The Sanctuary
+- The Forge
+- The Workshop
+- The Steward's Hall
+- The Summit
+- The Lyceum
+- The Garden
+- Memento
+- Rule of Life
+- Backup import and export
 
-IMPORTANT
-This version still uses browser-local storage. Existing data is tied to the same deployed URL and browser storage. Export backups regularly until Supabase cloud sync is connected.
+Deploy:
+1. Export a backup from your current KAIROS.
+2. Extract this ZIP.
+3. Upload these files directly to the root of your GitHub repository.
+4. Commit.
+5. Wait for Vercel to show Ready.
+6. Open the Vercel URL once with ?v=6.
+7. Import your backup in Settings.
+
+Storage remains browser-local until Supabase is connected.
