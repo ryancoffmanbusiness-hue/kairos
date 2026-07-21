@@ -1,27 +1,13 @@
-KAIROS v6 — THE CITY
+KAIROS v7 — CLOUD SYNC
 
-Upload-ready package.
+1. In Supabase, open SQL Editor > New query.
+2. Paste the full contents of SUPABASE_SETUP.sql and click Run.
+3. Export a backup from your current KAIROS.
+4. Upload all files from this package to the root of your GitHub repository.
+5. Commit and wait for Vercel to show Ready.
+6. Open your Vercel URL with ?v=7 once.
+7. Create your KAIROS account. Confirm your email if requested.
+8. Sign in with the same account on PC, iPhone, and iPad.
+9. Keep your JSON backup until you confirm the same data appears on all devices.
 
-New:
-- Opening ritual
-- The Sanctuary
-- The Forge
-- The Workshop
-- The Steward's Hall
-- The Summit
-- The Lyceum
-- The Garden
-- Memento
-- Rule of Life
-- Backup import and export
-
-Deploy:
-1. Export a backup from your current KAIROS.
-2. Extract this ZIP.
-3. Upload these files directly to the root of your GitHub repository.
-4. Commit.
-5. Wait for Vercel to show Ready.
-6. Open the Vercel URL once with ?v=6.
-7. Import your backup in Settings.
-
-Storage remains browser-local until Supabase is connected.
+The included anon key is a public browser key. Never expose a service-role key.

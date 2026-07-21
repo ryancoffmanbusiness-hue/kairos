@@ -104,10 +104,35 @@ input,textarea,select{width:100%;background:#253129;border:1px solid var(--line)
 .garden-entry .kind{color:var(--gold);font-size:.67rem;text-transform:uppercase;letter-spacing:.12em}
 .city-subtitle{font-family:Georgia,serif;color:#e5c993}
 @media(max-width:520px){.city-grid{grid-template-columns:1fr 1fr}.entry-gate h1{font-size:1.8rem}.entry-question{font-size:1.18rem}}
+.auth-gate{position:fixed;inset:0;z-index:250;background:linear-gradient(180deg,#1f2a24,#26352d);display:flex;align-items:center;justify-content:center;padding:20px}
+.auth-gate.hidden{display:none}.auth-box{width:min(460px,100%);background:#2a3730;border:1px solid #52645a;border-radius:24px;padding:22px}
+.auth-box h2{font-family:Georgia,serif;margin:7px 0 6px}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.auth-tabs button.active{background:#d8c7a3;color:#2b2b22}.sync-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border-radius:999px;background:#34453b;border:1px solid #52645a;color:#c0b8a8;font-size:.7rem}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#e5c993}.sync-dot.error{background:#d88f7d}.sync-dot.ok{background:#9db3a4}
+
 @media(max-width:520px){.hero h2{font-size:1.72rem}.grid3{grid-template-columns:1fr 1fr}.nav button{font-size:.56rem}.card{padding:14px}}
 </style>
 </head>
 <body>
+
+<div class="auth-gate" id="authGate">
+  <div class="auth-box">
+    <div class="eyebrow">Private cloud access</div>
+    <h2>KAIROS</h2>
+    <p class="tiny">Sign in once, then your information will synchronize across your PC, iPhone, and iPad.</p>
+    <div class="auth-tabs">
+      <button class="btn primary active" id="signInTab">Sign in</button>
+      <button class="btn secondary" id="signUpTab">Create account</button>
+    </div>
+    <div class="stack">
+      <input id="authEmail" type="email" autocomplete="email" placeholder="Email address">
+      <input id="authPassword" type="password" autocomplete="current-password" placeholder="Password — at least 8 characters">
+      <button class="btn primary" id="authSubmit">Sign in</button>
+      <div id="authMessage" class="tiny"></div>
+    </div>
+  </div>
+</div>
+
 
 <div class="entry-gate" id="entryGate">
   <div class="entry-inner">
@@ -365,7 +390,7 @@ input,textarea,select{width:100%;background:#253129;border:1px solid var(--line)
 </section>
 
 <section id="settingsView" class="view">
- <div class="section-head"><h3>Settings and data</h3><span>Stored on this device</span></div>
+ <div class="section-head"><h3>Settings and data</h3><span>Cloud connected</span></div><div class="card" style="margin-bottom:11px"><div class="list-top"><div><strong>Supabase cloud</strong><div class="tiny" id="signedInEmail">Not signed in</div></div><div class="sync-pill"><span class="sync-dot" id="syncDot"></span><span id="syncStatus">Connecting…</span></div></div><button class="btn secondary" id="manualSync" style="width:100%;margin-top:10px">Sync now</button><button class="btn danger" id="signOutButton" style="width:100%;margin-top:8px">Sign out</button></div>
  <div class="card stack">
   <input id="nameInput" placeholder="Name or nickname">
   <button class="btn secondary" id="saveName">Save name</button>
@@ -395,7 +420,18 @@ input,textarea,select{width:100%;background:#253129;border:1px solid var(--line)
 
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8/dist/umd/supabase.min.js"></script>
 <script>
+const SUPABASE_URL="https://rlgzbofcshtidgvkdfnb.supabase.co";
+const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJsZ3pib2Zjc2h0aWRndmtkZm5iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ2NjQxMjcsImV4cCI6MjEwMDI0MDEyN30.ZiWbvab1N6QTUXNvwSt7Za1nZYNhjbq0ffU9uZ_MEZo";
+const cloud=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+let cloudUser=null,cloudReady=false,cloudTimer=null,applyingCloud=false,authMode="signin";
+function setSyncStatus(text,state=""){const s=document.getElementById("syncStatus"),d=document.getElementById("syncDot");if(s)s.textContent=text;if(d){d.className="sync-dot"+(state?" "+state:"")}}
+function scheduleCloudSave(){if(!cloudUser||!cloudReady||applyingCloud)return;clearTimeout(cloudTimer);setSyncStatus("Saving…");cloudTimer=setTimeout(saveCloudState,700)}
+async function saveCloudState(){if(!cloudUser||!cloudReady)return;setSyncStatus("Saving…");const {error}=await cloud.from("kairos_state").upsert({user_id:cloudUser.id,data:S,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(error){console.error(error);setSyncStatus("Sync failed","error")}else{setSyncStatus("Synced","ok")}}
+async function loadCloudState(user){setSyncStatus("Loading…");const {data,error}=await cloud.from("kairos_state").select("data,updated_at").eq("user_id",user.id).maybeSingle();if(error){console.error(error);setSyncStatus("Run SQL setup","error");return}applyingCloud=true;if(data?.data){S=merge(defaultState,data.data);localStorage.setItem("freedomOS",JSON.stringify(S));render()}else{await cloud.from("kairos_state").upsert({user_id:user.id,data:S,updated_at:new Date().toISOString()},{onConflict:"user_id"})}applyingCloud=false;cloudReady=true;setSyncStatus("Synced","ok")}
+function showAuth(show){document.getElementById("authGate")?.classList.toggle("hidden",!show)}
+async function useSession(session){cloudUser=session?.user||null;if(cloudUser){showAuth(false);const em=document.getElementById("signedInEmail");if(em)em.textContent=cloudUser.email||"Signed in";await loadCloudState(cloudUser)}else{cloudReady=false;showAuth(true);setSyncStatus("Signed out")}}
 const verses=[
  {ref:"Psalm 51:10",theme:"Renewal",text:"Create in me a clean heart, O God; and renew a right spirit within me."},
  {ref:"Galatians 5:16",theme:"Spirit over flesh",text:"Walk in the Spirit, and ye shall not fulfil the lust of the flesh."},
@@ -426,7 +462,7 @@ const defaultState={
 let S=load(),timer=300,timerInt=null;
 function load(){try{const x=JSON.parse(localStorage.getItem("freedomOS"));return merge(defaultState,x||{})}catch{return structuredClone(defaultState)}}
 function merge(a,b){const out={...a,...b};out.streaks={...a.streaks,...b.streaks};out.dailyChecks={...a.dailyChecks,...b.dailyChecks};out.presence={...a.presence,...b.presence};out.faith={...a.faith,...b.faith};out.journals={...a.journals,...b.journals};out.skills={...a.skills,...b.skills};out.trackers={...a.trackers,...(b.trackers||{})};out.routines={...a.routines,...(b.routines||{})};out.study={...a.study,...(b.study||{}),notes:{...a.study.notes,...(b.study?.notes||{})}};out.calling={...a.calling,...(b.calling||{})};out.garden=b.garden||a.garden;out.rule=b.rule||a.rule;return out}
-function save(){localStorage.setItem("freedomOS",JSON.stringify(S));render()}
+function save(){localStorage.setItem("freedomOS",JSON.stringify(S));render();scheduleCloudSave()}
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function dateKey(){return new Date().toISOString().slice(0,10)}
 function addXP(n,label){S.xp+=n;S.xpLog.push({n,label,date:new Date().toISOString()});}
@@ -690,8 +726,26 @@ window.removeGarden=i=>{if(confirm("Remove this Garden entry?")){S.garden.splice
 addRule.onclick=()=>{const text=ruleInput.value.trim();if(!text)return;S.rule.push(text);ruleInput.value="";save();};
 window.removeRule=i=>{if(confirm("Remove this statement from your Rule of Life?")){S.rule.splice(i,1);save()}};
 
+
+signInTab.onclick=()=>{authMode="signin";signInTab.className="btn primary active";signUpTab.className="btn secondary";authSubmit.textContent="Sign in";authPassword.autocomplete="current-password";authMessage.textContent=""};
+signUpTab.onclick=()=>{authMode="signup";signUpTab.className="btn primary active";signInTab.className="btn secondary";authSubmit.textContent="Create account";authPassword.autocomplete="new-password";authMessage.textContent=""};
+authSubmit.onclick=async()=>{
+ const email=authEmail.value.trim(),password=authPassword.value;
+ if(!email||password.length<8){authMessage.textContent="Enter your email and a password of at least 8 characters.";return}
+ authSubmit.disabled=true;authMessage.textContent=authMode==="signup"?"Creating account…":"Signing in…";
+ const result=authMode==="signup"?await cloud.auth.signUp({email,password}):await cloud.auth.signInWithPassword({email,password});
+ authSubmit.disabled=false;
+ if(result.error){authMessage.textContent=result.error.message;return}
+ if(authMode==="signup"&&!result.data.session){authMessage.textContent="Account created. Check your email to confirm it, then sign in."}
+ else{authMessage.textContent="Success.";await useSession(result.data.session)}
+};
+signOutButton.onclick=async()=>{await saveCloudState();await cloud.auth.signOut();showAuth(true)};
+manualSync.onclick=async()=>{await saveCloudState();if(cloudUser)await loadCloudState(cloudUser)};
+cloud.auth.getSession().then(({data})=>useSession(data.session));
+cloud.auth.onAuthStateChange((_event,session)=>{if((session?.user?.id||null)!==(cloudUser?.id||null))useSession(session)});
+
 saveName.onclick=()=>{S.name=nameInput.value.trim();save()}
-exportData.onclick=()=>{const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="freedom-os-backup.json";a.click();URL.revokeObjectURL(a.href)}
+exportData.onclick=()=>{const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="KAIROS-backup.json";a.click();URL.revokeObjectURL(a.href)}
 importData.onchange=async()=>{const file=importData.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());S=merge(defaultState,parsed);save();alert("Backup imported successfully.");}catch(e){alert("That backup could not be read.");}importData.value=""};eraseData.onclick=()=>{if(confirm("Erase every streak, entry, goal, financial item, and memory?")){localStorage.removeItem("freedomOS");S=structuredClone(defaultState);save()}}
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 render();
