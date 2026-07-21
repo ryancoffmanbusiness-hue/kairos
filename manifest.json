@@ -1,0 +1,21 @@
+{
+  "name": "Freedom Archive \u2014 Private Life OS",
+  "short_name": "Freedom",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07100d",
+  "theme_color": "#07100d",
+  "description": "A private deep-sage Christian life archive for sobriety, spiritual formation, mastery, stewardship, family, craft, and adventure.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

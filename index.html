@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07100d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Freedom OS">
+<title>Freedom Archive</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+ --bg:#1f2a24;--panel:#2a3730;--panel2:#34453b;--line:#52645a;--text:#f3ead8;--muted:#c0b8a8;
+ --lime:#d8c7a3;--mint:#9db3a4;--gold:#e5c993;--red:#d88f7d;--blue:#9eb7b4;--violet:#b7a6bd;
+ --shadow:0 20px 50px rgba(0,0,0,.28);--r:22px;
+}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:820px;margin:auto;min-height:100vh;padding:16px 15px 110px}
+.top{display:flex;justify-content:space-between;align-items:center;margin:7px 3px 20px}
+.brand small,.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.66rem;font-weight:900;color:var(--mint)}
+.brand h1{margin:3px 0 0;font-size:1.65rem;letter-spacing:-.05em}.date{color:var(--muted);font-size:.78rem}
+.hero{padding:23px;border-radius:30px;background:linear-gradient(145deg,#3d5045,#223028);border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-80px;top:-90px;background:rgba(205,244,125,.07)}
+.hero h2{font-size:2rem;line-height:1.03;letter-spacing:-.055em;margin:9px 0 9px;max-width:600px}.hero p{color:var(--muted);margin:0;line-height:1.5;max-width:610px}
+.quote{margin-top:16px;padding:13px 14px;background:rgba(255,255,255,.035);border-left:3px solid var(--lime);border-radius:0 13px 13px 0;font-size:.9rem}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:26px 4px 11px}.section-head h3{margin:0;font-size:1rem}.section-head span{font-size:.73rem;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.card h3,.card h4{margin-top:0}.soft{background:var(--panel2)}
+.btn{border:0;border-radius:13px;padding:11px 13px;font-weight:850}.primary{background:var(--lime);color:#2b2b22}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:rgba(255,142,130,.12);color:#ffb1a8;border:1px solid rgba(255,142,130,.25)}
+input,textarea,select{width:100%;background:#253129;border:1px solid var(--line);color:var(--text);border-radius:13px;padding:12px;outline:none}textarea{min-height:84px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--mint)}
+.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.stack{display:grid;gap:10px}.tiny{font-size:.73rem;line-height:1.45;color:var(--muted)}
+.metric .num{font-size:1.55rem;font-weight:950;letter-spacing:-.05em}.metric .label{font-size:.7rem;color:var(--muted);margin-top:4px}
+.progress{height:9px;border-radius:999px;background:#1b241f;overflow:hidden;border:1px solid var(--line)}.bar{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--mint),var(--lime))}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:.7rem;color:var(--muted)}
+.xp-ring{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--lime) var(--pct),#172720 0);position:relative}
+.xp-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--panel)}.xp-ring div{z-index:1;text-align:center;font-weight:950}.xp-ring small{display:block;font-size:.58rem;color:var(--muted)}
+.habit h4{margin:11px 0 3px}.streak{font-size:1.35rem;font-weight:950}.sub{font-size:.7rem;color:var(--muted)}
+.actions{display:flex;gap:7px;margin-top:12px}.actions .btn{flex:1;padding:9px 7px;font-size:.75rem}
+.tag-faith{border-left:3px solid var(--gold)}.tag-money{border-left:3px solid var(--blue)}.tag-order{border-left:3px solid var(--mint)}.tag-goal{border-left:3px solid var(--violet)}.tag-fear{border-left:3px solid var(--red)}.tag-travel{border-left:3px solid var(--gold)}
+.list-item{padding:12px 0;border-bottom:1px solid var(--line)}.list-item:last-child{border:0}.list-top{display:flex;justify-content:space-between;gap:10px}.list-item strong{font-size:.9rem}.list-item span{font-size:.72rem;color:var(--muted)}
+.check{display:flex;gap:9px;align-items:flex-start}.check input{width:auto;margin-top:3px}
+.skill-card .skill-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.skill-icon{font-size:1.25rem}.skill-level{font-weight:950;color:var(--lime)}.skill-meta{display:flex;justify-content:space-between;margin:8px 0 6px;font-size:.69rem;color:var(--muted)}
+.entry{padding:11px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.entry time{font-size:.67rem;color:var(--muted)}.entry p{margin:5px 0 0;font-size:.83rem;line-height:1.45;white-space:pre-wrap}
+.verse{padding:15px;border-radius:16px;background:linear-gradient(145deg,rgba(244,206,120,.08),rgba(205,244,125,.04));border:1px solid rgba(244,206,120,.22)}.verse strong{color:var(--gold)}.verse p{margin:8px 0 0;line-height:1.5}
+.timer{font-size:2.8rem;font-weight:950;letter-spacing:-.07em}.steps{display:grid;gap:8px}.step{display:flex;gap:9px;font-size:.86rem}.step b{min-width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:rgba(205,244,125,.1);color:var(--lime)}
+.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:4px}.tabs button{white-space:nowrap}.tabs .active{background:var(--lime);color:#2b2b22}
+.view{display:none}.view.active{display:block}
+.nav{position:fixed;z-index:30;bottom:0;left:0;right:0;background:rgba(7,16,13,.91);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.nav-inner{max-width:820px;margin:auto;display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.nav button{border:0;background:transparent;color:var(--muted);font-size:.61rem;font-weight:800;padding:7px 2px;border-radius:11px}.nav button span{display:block;font-size:1.05rem;margin-bottom:2px}.nav button.active{color:var(--lime);background:rgba(205,244,125,.08)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:60;display:none;align-items:end;justify-content:center}.modal.open{display:flex}.sheet{width:100%;max-width:820px;background:#2a3830;border:1px solid var(--line);border-radius:28px 28px 0 0;padding:21px 17px calc(21px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto}
+.empty{text-align:center;color:var(--muted);padding:18px}.danger-note{color:#ffb1a8}
+.soul-card{background:linear-gradient(145deg,rgba(244,206,120,.07),rgba(117,223,176,.04));border:1px solid rgba(244,206,120,.22)}
+.no-score{display:inline-flex;padding:5px 8px;border-radius:999px;background:rgba(244,206,120,.1);color:var(--gold);font-size:.66rem;font-weight:850}
+.wilderness{background:linear-gradient(145deg,#1b241b,#101914);border:1px solid rgba(205,244,125,.24)}
+.wilderness.active{box-shadow:0 0 0 2px rgba(205,244,125,.15),0 20px 50px rgba(0,0,0,.3)}
+.reflection-scale{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.reflection-scale button{padding:10px 4px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text)}
+.reflection-scale button.active{background:var(--gold);color:#241d0d;border-color:var(--gold)}
+.balance-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.realm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.realm-card{position:relative;overflow:hidden}
+.realm-card:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-35px;top:-35px;background:rgba(243,234,216,.05)}
+.realm-card h4{margin:10px 0 3px}.realm-icon{font-size:1.25rem}.realm-score{font-size:1.35rem;font-weight:950}
+.archive-card{background:linear-gradient(145deg,#33443a,#28352e);border:1px solid #607268}
+.timeline-item{position:relative;padding:12px 0 12px 20px;border-left:2px solid #65766b}
+.timeline-item:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;left:-5px;top:18px;background:var(--gold)}
+.photo-placeholder{height:150px;border-radius:16px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--muted);background:#26332c}
+.chip-row{display:flex;gap:7px;flex-wrap:wrap}
+.chip{padding:7px 9px;border-radius:999px;background:#3a4a40;border:1px solid var(--line);font-size:.69rem;color:var(--text)}
+.voice-btn{display:flex;align-items:center;justify-content:center;gap:8px}
+@media(max-width:520px){.realm-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.hero h2{font-size:1.72rem}.grid3{grid-template-columns:1fr 1fr}.nav button{font-size:.56rem}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><small>A monk's spirit · A warrior's discipline</small><h1>Freedom Archive</h1></div><div class="date" id="today"></div></header>
+
+<main>
+<section id="todayView" class="view active">
+ <div class="hero">
+   <div class="eyebrow">A life under construction</div>
+   <h2 id="heroTitle">Become the man your calling requires.</h2>
+   <p>Measure what helps you grow. Refuse to measure what only God can define. Train with precision while remaining humble, grateful, loving, and present.</p>
+   <div class="quote" id="dailyLine"></div>
+ </div>
+ <div class="section-head"><h3>Today’s command center</h3><span id="levelLabel"></span></div>
+ <div class="grid3">
+   <div class="card metric"><div class="num" id="totalXP">0</div><div class="label">Total XP</div></div>
+   <div class="card metric"><div class="num" id="todayXP">0</div><div class="label">XP earned today</div></div>
+   <div class="card metric"><div class="num" id="disciplineScore">0%</div><div class="label">Daily disciplines</div></div>
+ </div>
+ 
+ <div class="section-head"><h3>Your five realms</h3><span>Measured growth, unmeasured worth</span></div>
+ <div class="realm-grid" id="realmGrid"></div>
+<div class="section-head"><h3>Non-negotiables</h3><span>Finish the day with integrity</span></div>
+ <div class="card" id="dailyChecklist"></div>
+ <div class="section-head"><h3>Freedom streaks</h3><span>Honesty over perfection</span></div>
+ <div class="grid2" id="sobrietyGrid"></div>
+ 
+ <div class="section-head"><h3>Presence and perspective</h3><span class="no-score">No XP attached</span></div>
+ <div class="card soul-card">
+   <p class="tiny" style="margin-top:0">These do not improve your level. They protect you from confusing achievement with worth.</p>
+   <div id="presenceChecklist"></div>
+ </div>
+ <div class="section-head"><h3>Inner alignment</h3><span>Formation, not performance</span></div>
+ <div class="balance-grid">
+   <div class="card metric"><div class="num" id="formationScore">—</div><div class="label">Self-reported spiritual alignment</div></div>
+   <div class="card metric"><div class="num" id="outputScore">—</div><div class="label">Measured daily execution</div></div>
+ </div>
+<div class="section-head"><h3>Skill cups</h3><span>Capacity + current sharpness</span></div>
+ <div class="grid2" id="skillPreview"></div>
+</section>
+
+<section id="faithView" class="view">
+ <div class="hero tag-faith"><div class="eyebrow">Abide before you achieve</div><h2>“Apart from me ye can do nothing.”</h2><p>Begin with surrender, gratitude, humility, truth, and obedience—not performance.</p></div>
+ <div class="section-head"><h3>Word for today</h3><span id="verseRef"></span></div>
+ <div class="verse"><strong id="verseTheme"></strong><p id="verseText"></p></div>
+ <div class="section-head"><h3>Daily spiritual inventory</h3><span>Private and honest</span></div>
+ <div class="card stack">
+   <textarea id="gratitude" placeholder="Three gifts I received today—even ordinary ones..."></textarea>
+   <textarea id="humility" placeholder="Where did ego, pride, comparison, resentment, or self-importance appear?"></textarea>
+   <textarea id="surrender" placeholder="What am I trying to control that I need to surrender to Christ?"></textarea>
+   <textarea id="obedience" placeholder="What is the next faithful action I already know I should take?"></textarea>
+   <button class="btn primary" id="saveFaith">Save spiritual inventory · +20 XP</button>
+ </div>
+ 
+ <div class="section-head"><h3>Weekly humility check</h3><span class="no-score">No XP · answer slowly</span></div>
+ <div class="card soul-card stack">
+   <textarea id="validationCheck" placeholder="Where have I been seeking applause, attention, status, control, or comparison?"></textarea>
+   <textarea id="loveCheck" placeholder="Am I becoming more loving, patient, truthful, generous, and present—or merely more impressive?"></textarea>
+   <textarea id="repentanceCheck" placeholder="Where do I need to repent, apologize, forgive, or make something right?"></textarea>
+   <textarea id="hiddenGoodCheck" placeholder="What good can I do this week that nobody needs to know about?"></textarea>
+   <button class="btn secondary" id="saveHumility">Save weekly humility reflection</button>
+ </div>
+ <div class="section-head"><h3>Enter the wilderness</h3><span>Intentional reset mode</span></div>
+ <div class="card wilderness" id="wildernessCard">
+   <div class="list-top"><div><strong>Wilderness Mode</strong><div class="tiny">A defined season of reduced stimulation, prayer, training, reading, and honest reflection.</div></div><span id="wildernessStatus">Inactive</span></div>
+   <div class="row" style="margin-top:12px"><select id="wildernessDays"><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option><option value="40">40 days</option></select><button class="btn primary" id="toggleWilderness">Begin</button></div>
+   <div id="wildernessDetails" class="tiny" style="margin-top:12px"></div>
+ </div>
+<div class="section-head"><h3>Prayer and reflection journal</h3><span>Dated automatically</span></div>
+ <div class="card"><textarea id="faithJournal" placeholder="Prayer, confession, questions, gratitude, Scripture, or what God is teaching you..."></textarea><button class="btn secondary" data-journal="faith" style="width:100%;margin-top:9px">Add entry</button><div id="faithEntries"></div></div>
+</section>
+
+<section id="battleView" class="view">
+ <div class="card tag-fear">
+   <div class="eyebrow">Craving protocol</div><h3>Do not negotiate with the urge.</h3>
+   <div class="verse"><strong>Temptation</strong><p>“God is faithful, who will not suffer you to be tempted above that ye are able.” — 1 Corinthians 10:13</p></div>
+   <div class="timer" id="timer">05:00</div>
+   <div class="row"><button class="btn primary" id="startTimer">Start reset</button><button class="btn secondary" id="resetTimer">Reset</button></div>
+   <div class="steps" style="margin-top:15px">
+    <div class="step"><b>1</b><div>Leave the room, app, store, or situation immediately.</div></div>
+    <div class="step"><b>2</b><div>Pray plainly: “Jesus Christ, keep me present and lead me out.”</div></div>
+    <div class="step"><b>3</b><div>Drink water, breathe slowly, and move your body.</div></div>
+    <div class="step"><b>4</b><div>Name the trigger without shame: stress, loneliness, boredom, anger, fatigue, ego, or habit.</div></div>
+    <div class="step"><b>5</b><div>Contact someone safe; secrecy strengthens compulsion.</div></div>
+   </div>
+   <button class="btn danger" id="logUrge" style="width:100%;margin-top:12px">I survived this urge · +15 XP</button>
+ </div>
+ <div class="section-head"><h3>Battle verses</h3><span>Read aloud</span></div>
+ <div class="stack" id="battleVerses"></div>
+ <div class="section-head"><h3>Fears and discomfort</h3><span>Courage is trained</span></div>
+ <div class="card stack">
+   <input id="fearTitle" placeholder="Fear or avoided discomfort">
+   <textarea id="fearAction" placeholder="Smallest courageous action that moves directly toward it"></textarea>
+   <select id="fearDifficulty"><option value="10">Small discomfort · 10 XP</option><option value="25">Meaningful challenge · 25 XP</option><option value="50">Major courage act · 50 XP</option></select>
+   <button class="btn primary" id="addFear">Add fear challenge</button>
+   <div id="fearList"></div>
+ </div>
+ <div class="card" style="margin-top:11px"><textarea id="battleJournal" placeholder="What temptation, fear, or internal battle am I facing?"></textarea><button class="btn secondary" data-journal="battle" style="width:100%;margin-top:9px">Add battle entry</button><div id="battleEntries"></div></div>
+</section>
+
+<section id="growthView" class="view">
+ <div class="tabs" id="growthTabs">
+  <button class="btn primary active" data-tab="skills">Skills</button>
+  <button class="btn secondary" data-tab="goals">Goals</button>
+  <button class="btn secondary" data-tab="organization">Organization</button>
+ </div>
+ <div id="skillsTab">
+   <div class="section-head"><h3>Mastery paths</h3><span>Log deliberate practice</span></div>
+   <div class="grid2" id="skillsGrid"></div>
+   <div class="card" style="margin-top:11px"><textarea id="growthJournal" placeholder="What did I learn, practice, struggle with, or understand better today?"></textarea><button class="btn secondary" data-journal="growth" style="width:100%;margin-top:9px">Add growth entry</button><div id="growthEntries"></div></div>
+ </div>
+ <div id="goalsTab" style="display:none">
+   <div class="section-head"><h3>Goals</h3><span>Break ambition into proof</span></div>
+   <div class="card stack">
+    <input id="goalTitle" placeholder="Goal">
+    <textarea id="goalWhy" placeholder="Why this matters">
+    </textarea><input id="goalSteps" placeholder="Steps separated by commas">
+    <button class="btn primary" id="addGoal">Create goal</button>
+   </div>
+   <div class="stack" id="goalList" style="margin-top:11px"></div>
+ </div>
+ <div id="organizationTab" style="display:none">
+   <div class="section-head"><h3>Life inventory</h3><span>Order creates capacity</span></div>
+   <div class="card stack">
+    <select id="orgCategory"><option>Cleanliness</option><option>Bills</option><option>Equipment</option><option>Diet</option><option>Vitamins</option><option>Notes</option><option>Schedule</option><option>Items</option></select>
+    <input id="orgItem" placeholder="Add item, task, inventory check, or non-negotiable">
+    <button class="btn primary" id="addOrg">Add to inventory</button>
+   </div>
+   <div class="stack" id="orgList" style="margin-top:11px"></div>
+ </div>
+</section>
+
+<section id="moneyView" class="view">
+ <div class="hero tag-money"><div class="eyebrow">Stewardship over impulse</div><h2>Know what you own, owe, need, and are building.</h2><p>This page organizes decisions. It does not replace licensed financial, tax, or investment advice.</p></div>
+ <div class="section-head"><h3>Net-worth snapshot</h3><span>Update manually</span></div>
+ <div class="grid3"><div class="card metric"><div class="num" id="assetsTotal">$0</div><div class="label">Assets</div></div><div class="card metric"><div class="num" id="debtsTotal">$0</div><div class="label">Debts</div></div><div class="card metric"><div class="num" id="netWorth">$0</div><div class="label">Net worth</div></div></div>
+ <div class="section-head"><h3>Assets and debts</h3><span>Cash · investments · balances</span></div>
+ <div class="card stack">
+   <div class="row"><select id="moneyType"><option>Asset</option><option>Debt</option></select><input id="moneyName" placeholder="Account or balance"></div>
+   <input id="moneyAmount" type="number" step="0.01" placeholder="Current value">
+   <button class="btn primary" id="addMoney">Add financial item</button>
+   <div id="moneyList"></div>
+ </div>
+ <div class="section-head"><h3>Purchase runway</h3><span>Buy intentionally</span></div>
+ <div class="card stack">
+   <input id="wishName" placeholder="Item or experience">
+   <div class="row"><input id="wishCost" type="number" placeholder="Cost"><input id="wishSaved" type="number" placeholder="Saved"></div>
+   <textarea id="wishReason" placeholder="Why do I want this? Does it serve my calling, craft, health, or relationships?"></textarea>
+   <button class="btn primary" id="addWish">Add purchase goal</button>
+   <div id="wishList"></div>
+ </div>
+ <div class="section-head"><h3>Investment compass</h3><span>Decision guardrails</span></div>
+ <div class="card tiny">
+   <strong>Before investing:</strong> protect essential bills, keep an emergency reserve, understand fees and taxes, diversify, avoid leverage you do not fully understand, and do not invest money needed soon. Record your thesis and time horizon before buying; review it when calm, not during market emotion.
+ </div>
+ <div class="card" style="margin-top:11px"><textarea id="moneyJournal" placeholder="Financial decisions, investment thesis, purchase reflection, bill notes..."></textarea><button class="btn secondary" data-journal="money" style="width:100%;margin-top:9px">Add money entry</button><div id="moneyEntries"></div></div>
+</section>
+
+<section id="worldView" class="view">
+ <div class="hero tag-travel"><div class="eyebrow">The world as testimony</div><h2>Remember the places, people, and moments that changed you.</h2><p>Build a living map of where you have been and who you became there.</p></div>
+ <div class="section-head"><h3>Add a memory</h3><span>Place or person</span></div>
+ <div class="card stack">
+   <select id="travelType"><option>Place</option><option>Person</option><option>Moment</option></select>
+   <input id="travelTitle" placeholder="Name">
+   <input id="travelLocation" placeholder="Location">
+   <textarea id="travelStory" placeholder="What happened? What did this teach you? What do you never want to forget?"></textarea>
+   <button class="btn primary" id="addTravel">Save memory · +10 XP</button>
+ </div>
+ <div class="stack" id="travelList" style="margin-top:11px"></div>
+ <div class="card" style="margin-top:11px"><textarea id="travelJournal" placeholder="Travel dreams, routes, people to revisit, cultural reflections..."></textarea><button class="btn secondary" data-journal="travel" style="width:100%;margin-top:9px">Add travel entry</button><div id="travelEntries"></div></div>
+</section>
+
+
+<section id="archiveView" class="view">
+ <div class="hero archive-card">
+   <div class="eyebrow">Your private life archive</div>
+   <h2>Build the record you will be grateful to read decades from now.</h2>
+   <p>Capture prayers, races, fights, electrical milestones, songs, films, homes, people, places, and the quiet days that shaped you.</p>
+ </div>
+
+ <div class="section-head"><h3>Life timeline</h3><span>Searchable memories</span></div>
+ <div class="card stack">
+   <div class="row"><select id="archiveType"><option>Prayer answered</option><option>Electrical milestone</option><option>Muay Thai fight</option><option>Race</option><option>Piano repertoire</option><option>Kairos client</option><option>House project</option><option>Family moment</option><option>Health milestone</option><option>Adventure</option><option>Other</option></select><input id="archiveTitle" placeholder="Title"></div>
+   <input id="archiveDate" type="date">
+   <textarea id="archiveStory" placeholder="What happened, why it mattered, and what you learned..."></textarea>
+   <button class="btn primary" id="addArchive">Add to life timeline · +10 XP</button>
+ </div>
+ <div class="card" style="margin-top:11px"><input id="archiveSearch" placeholder="Search your archive"><div id="archiveTimeline"></div></div>
+
+ <div class="section-head"><h3>Specialized trackers</h3><span>Your crafts and callings</span></div>
+ <div class="grid2">
+   <div class="card"><h4>Electrical apprenticeship</h4><input id="electricalTopic" placeholder="Code topic, task, skill, or milestone"><button class="btn secondary" id="addElectrical" style="width:100%;margin-top:8px">Log progress</button><div id="electricalList"></div></div>
+   <div class="card"><h4>Piano repertoire</h4><input id="pianoSong" placeholder="Song or piece"><button class="btn secondary" id="addPianoSong" style="width:100%;margin-top:8px">Add repertoire</button><div id="pianoList"></div></div>
+   <div class="card"><h4>Fight and race records</h4><input id="eventTitle" placeholder="Fight, race, or competition"><button class="btn secondary" id="addEvent" style="width:100%;margin-top:8px">Add event</button><div id="eventList"></div></div>
+   <div class="card"><h4>Kairos Visions</h4><input id="clientTitle" placeholder="Client or creative project"><button class="btn secondary" id="addClient" style="width:100%;margin-top:8px">Add project</button><div id="clientList"></div></div>
+ </div>
+
+ <div class="section-head"><h3>Morning and evening rule</h3><span>Custom routines</span></div>
+ <div class="grid2">
+   <div class="card"><h4>Morning</h4><textarea id="morningRule" placeholder="Prayer, water, Scripture, training, planning..."></textarea><button class="btn secondary" id="saveMorning" style="width:100%;margin-top:8px">Save morning rule</button></div>
+   <div class="card"><h4>Evening</h4><textarea id="eveningRule" placeholder="Review, gratitude, cleanup, reading, sleep preparation..."></textarea><button class="btn secondary" id="saveEvening" style="width:100%;margin-top:8px">Save evening rule</button></div>
+ </div>
+
+ <div class="section-head"><h3>Voice and photo journal</h3><span>Prototype placeholders</span></div>
+ <div class="card stack">
+   <div class="photo-placeholder">Photo storage will be native/iCloud in the iPhone build</div>
+   <button class="btn secondary voice-btn" id="voiceNote">🎙 Record voice reflection</button>
+   <p class="tiny">Browser prototypes cannot securely preserve large photo and audio libraries long-term. The native version should store these as files in your private iCloud container.</p>
+ </div>
+
+ <div class="section-head"><h3>Future integration map</h3><span>Native iPhone stage</span></div>
+ <div class="card">
+   <div class="chip-row">
+    <span class="chip">Face ID</span><span class="chip">Encrypted iCloud</span><span class="chip">Apple Watch</span><span class="chip">Lock Screen widgets</span><span class="chip">Prayer reminders</span><span class="chip">Voice journaling</span><span class="chip">Camera uploads</span><span class="chip">GPS travel pins</span><span class="chip">Searchable archive</span><span class="chip">Automatic backups</span>
+   </div>
+ </div>
+</section>
+
+<section id="settingsView" class="view">
+ <div class="section-head"><h3>Settings and data</h3><span>Stored on this device</span></div>
+ <div class="card stack">
+  <input id="nameInput" placeholder="Name or nickname">
+  <button class="btn secondary" id="saveName">Save name</button>
+ </div>
+ <div class="card stack" style="margin-top:11px">
+  <button class="btn secondary" id="exportData">Export private backup</button>
+  <button class="btn danger" id="eraseData">Erase all data</button>
+  <div class="tiny">For true cross-device sync, Face ID, notifications, and App Store distribution, this prototype would need a secure backend and native wrapper.</div>
+ </div>
+ <div class="card tiny" style="margin-top:11px">
+  <strong>Safety:</strong> heavy or frequent alcohol use can cause dangerous withdrawal. Seek medical guidance instead of abruptly stopping alone. This application supports reflection and organization; it is not medical, addiction-treatment, legal, tax, or investment advice.
+ </div>
+</section>
+</main>
+</div>
+
+<nav class="nav"><div class="nav-inner">
+<button class="active" data-view="todayView"><span>⌂</span>Today</button>
+<button data-view="faithView"><span>✝</span>Faith</button>
+<button data-view="battleView"><span>🛡</span>Battle</button>
+<button data-view="growthView"><span>↗</span>Growth</button>
+<button data-view="moneyView"><span>◈</span>Money</button>
+<button data-view="worldView"><span>◎</span>World</button><button data-view="archiveView"><span>▣</span>Archive</button>
+</div></nav>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script>
+const verses=[
+ {ref:"Psalm 51:10",theme:"Renewal",text:"Create in me a clean heart, O God; and renew a right spirit within me."},
+ {ref:"Galatians 5:16",theme:"Spirit over flesh",text:"Walk in the Spirit, and ye shall not fulfil the lust of the flesh."},
+ {ref:"James 4:10",theme:"Humility",text:"Humble yourselves in the sight of the Lord, and he shall lift you up."},
+ {ref:"Philippians 4:8",theme:"Attention",text:"Whatsoever things are true, honest, just, pure, lovely, and of good report—think on these things."},
+ {ref:"Matthew 6:34",theme:"Presence",text:"Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself."},
+ {ref:"2 Corinthians 12:9",theme:"Grace",text:"My grace is sufficient for thee: for my strength is made perfect in weakness."},
+ {ref:"Proverbs 16:18",theme:"Ego",text:"Pride goeth before destruction, and an haughty spirit before a fall."}
+];
+const battleVerses=[
+ ["Romans 6:14","Sin shall not have dominion over you: for ye are not under the law, but under grace."],
+ ["James 4:7","Submit yourselves therefore to God. Resist the devil, and he will flee from you."],
+ ["2 Timothy 1:7","God hath not given us the spirit of fear; but of power, and of love, and of a sound mind."],
+ ["Psalm 34:17","The righteous cry, and the Lord heareth, and delivereth them out of all their troubles."],
+ ["Matthew 26:41","Watch and pray, that ye enter not into temptation: the spirit indeed is willing, but the flesh is weak."]
+];
+const skillDefs=[
+ ["electrician","⚡","Electrician"],["piano","🎹","Piano"],["muaythai","🥊","Muay Thai"],["running","🏃","Running"],
+ ["lifting","🏋️","Weightlifting"],["video","🎥","Videography"],["editing","✂️","Editing"],["design","◈","Design"]
+];
+const sobrietyDefs=[["nicotine","🚭","Nicotine"],["weed","🌿","Weed"],["alcohol","🥃","Alcohol"],["porn","🛡️","Porn"]];
+const defaultState={
+ name:"",xp:0,xpLog:[],streaks:{nicotine:null,weed:null,alcohol:null,porn:null},resets:[],urges:[],
+ dailyChecks:{},presence:{},faith:{},humility:[],wilderness:null,journals:{faith:[],battle:[],growth:[],money:[],travel:[]},
+ skills:Object.fromEntries(skillDefs.map(s=>[s[0],{xp:0,last:null,sessions:[]}])),
+ goals:[],fears:[],org:[],money:[],wishes:[],travel:[],archive:[],trackers:{electrical:[],piano:[],events:[],clients:[]},routines:{morning:"",evening:""}
+};
+let S=load(),timer=300,timerInt=null;
+function load(){try{const x=JSON.parse(localStorage.getItem("freedomOS"));return merge(defaultState,x||{})}catch{return structuredClone(defaultState)}}
+function merge(a,b){const out={...a,...b};out.streaks={...a.streaks,...b.streaks};out.dailyChecks={...a.dailyChecks,...b.dailyChecks};out.presence={...a.presence,...b.presence};out.faith={...a.faith,...b.faith};out.journals={...a.journals,...b.journals};out.skills={...a.skills,...b.skills};out.trackers={...a.trackers,...(b.trackers||{})};out.routines={...a.routines,...(b.routines||{})};return out}
+function save(){localStorage.setItem("freedomOS",JSON.stringify(S));render()}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function dateKey(){return new Date().toISOString().slice(0,10)}
+function addXP(n,label){S.xp+=n;S.xpLog.push({n,label,date:new Date().toISOString()});}
+function daysSince(d){return d?Math.max(0,Math.floor((Date.now()-new Date(d))/86400000)):0}
+function formatMoney(n){return Number(n||0).toLocaleString(undefined,{style:"currency",currency:"USD",maximumFractionDigits:0})}
+function skillStats(sk){
+ const base=sk.xp||0,level=Math.floor(base/100)+1,within=base%100;
+ const inactive=sk.last?daysSince(sk.last):999;
+ const decay=inactive<=7?0:Math.min(15,(inactive-7)*.2);
+ const sharp=Math.max(0,100-decay);
+ return {level,within,sharp:Math.round(sharp),inactive};
+}
+function modal(html){document.getElementById("sheet").innerHTML=html;document.getElementById("modal").classList.add("open")}
+function closeModal(){document.getElementById("modal").classList.remove("open")}
+document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeModal()}
+
+function render(){
+ document.getElementById("today").textContent=new Date().toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
+ document.getElementById("heroTitle").textContent=S.name?`${S.name}, become the man your calling requires.`:"Become the man your calling requires.";
+ const lines=["Small obedience compounds.","Protect the spirit. Train the body. Master the craft.","Presence is where God meets you.","Do the next right thing without needing applause.","Humility makes room for grace."];
+ document.getElementById("dailyLine").textContent=lines[new Date().getDate()%lines.length];
+ const level=Math.floor(S.xp/250)+1;document.getElementById("levelLabel").textContent=`Level ${level} · ${S.xp%250}/250`;
+ document.getElementById("totalXP").textContent=S.xp;
+ document.getElementById("todayXP").textContent=S.xpLog.filter(x=>x.date.slice(0,10)===dateKey()).reduce((a,b)=>a+b.n,0);
+ renderRealms();renderDaily();renderPresence();renderSobriety();renderSkills();renderFaith();renderWilderness();renderBattle();renderGoals();renderOrg();renderMoney();renderTravel();renderArchive();renderJournals();
+ document.getElementById("nameInput").value=S.name||"";
+}
+
+function renderPresence(){
+ const items=["Spent quiet time with God","Noticed creation or beauty","Had a real conversation without multitasking","Sat without stimulation for ten minutes","Expressed gratitude to someone","Did something kind without needing recognition"];
+ const done=S.presence?.[dateKey()]||[];
+ const box=document.getElementById("presenceChecklist");
+ if(box) box.innerHTML=items.map((x,i)=>`<label class="check list-item"><input type="checkbox" data-presence="${i}" ${done.includes(i)?"checked":""}><div><strong>${x}</strong><br><span>No XP. This is remembrance, not performance.</span></div></label>`).join("");
+ document.querySelectorAll("[data-presence]").forEach(el=>el.onchange=()=>{
+   let arr=S.presence[dateKey()]||[],i=+el.dataset.presence;
+   if(el.checked&&!arr.includes(i))arr.push(i);
+   if(!el.checked)arr=arr.filter(x=>x!==i);
+   S.presence[dateKey()]=arr;save();
+ });
+ const daily=(S.dailyChecks[dateKey()]||[]).length;
+ const output=document.getElementById("outputScore");
+ if(output) output.textContent=Math.round(daily/6*100)+"%";
+ const f=S.faith[dateKey()];
+ const presenceCount=done.length;
+ let formation=null;
+ if(f) formation=Math.round(((presenceCount/6)*60)+40);
+ else if(presenceCount) formation=Math.round((presenceCount/6)*60);
+ const formationEl=document.getElementById("formationScore");
+ if(formationEl) formationEl.textContent=formation===null?"—":formation+"%";
+}
+function renderWilderness(){
+ const card=document.getElementById("wildernessCard"),status=document.getElementById("wildernessStatus"),details=document.getElementById("wildernessDetails"),btn=document.getElementById("toggleWilderness");
+ if(!card)return;
+ if(S.wilderness?.active){
+   const end=new Date(S.wilderness.end),left=Math.max(0,Math.ceil((end-Date.now())/86400000));
+   card.classList.add("active");status.textContent=`${left} days remaining`;btn.textContent="End mode";
+   details.innerHTML=`Started ${new Date(S.wilderness.start).toLocaleDateString()}. Commitments: no pornography, nicotine, weed, or alcohol; reduced social media; daily prayer and Scripture; intentional training or recovery; reading; journaling; and one period of silence each day.`;
+   if(left<=0){S.wilderness.active=false;localStorage.setItem("freedomOS",JSON.stringify(S))}
+ }else{
+   card.classList.remove("active");status.textContent="Inactive";btn.textContent="Begin";
+   details.textContent="This mode is not punishment. It creates space to hear, repent, recover attention, and return to what matters.";
+ }
+}
+
+
+function renderRealms(){
+ const skills=Object.values(S.skills||{});
+ const craft=Math.min(100,Math.round(skills.reduce((a,b)=>a+(b.xp||0),0)/40));
+ const warrior=Math.min(100,Math.round(((S.urges?.length||0)*3)+((S.fears||[]).filter(x=>x.done).length*8)+((S.dailyChecks[dateKey()]||[]).length*6)));
+ const spirit=Math.min(100,Math.round(((S.presence?.[dateKey()]||[]).length/6*55)+(S.faith?.[dateKey()]?35:0)+(S.humility?.length?10:0)));
+ const assets=S.money.filter(x=>x.type==="Asset").reduce((a,b)=>a+b.amount,0),debts=S.money.filter(x=>x.type==="Debt").reduce((a,b)=>a+b.amount,0);
+ const steward=Math.max(0,Math.min(100,50+(assets>debts?20:0)+(S.money.length?15:0)+(S.wishes.length?10:0)));
+ const adventurer=Math.min(100,(S.travel?.length||0)*8+(S.archive?.filter(x=>x.type==="Adventure").length||0)*5);
+ const realms=[["✝","Spirit",spirit],["🛡","Warrior",warrior],["⚒","Craftsman",craft],["◈","Stewardship",steward],["◎","Adventurer",adventurer]];
+ const el=document.getElementById("realmGrid");
+ if(el)el.innerHTML=realms.map(r=>`<div class="card realm-card"><div class="realm-icon">${r[0]}</div><h4>${r[1]}</h4><div class="realm-score">${r[2]}%</div><div class="progress"><div class="bar" style="width:${r[2]}%"></div></div></div>`).join("");
+}
+function renderArchive(){
+ const search=(document.getElementById("archiveSearch")?.value||"").toLowerCase();
+ const list=(S.archive||[]).filter(x=>`${x.type} ${x.title} ${x.story}`.toLowerCase().includes(search)).sort((a,b)=>new Date(b.date)-new Date(a.date));
+ const timeline=document.getElementById("archiveTimeline");
+ if(timeline)timeline.innerHTML=list.length?list.map(x=>`<div class="timeline-item"><time>${new Date(x.date).toLocaleDateString()}</time><strong style="display:block">${esc(x.title)}</strong><span>${esc(x.type)}</span><p>${esc(x.story)}</p></div>`).join(""):`<div class="empty">Your life timeline begins here.</div>`;
+ const cfg=[["electrical","electricalList"],["piano","pianoList"],["events","eventList"],["clients","clientList"]];
+ cfg.forEach(([k,id])=>{const el=document.getElementById(id);if(el)el.innerHTML=(S.trackers?.[k]||[]).map(x=>`<div class="list-item"><strong>${esc(x.text)}</strong><br><span>${new Date(x.date).toLocaleDateString()}</span></div>`).join("")});
+ if(document.getElementById("morningRule"))morningRule.value=S.routines?.morning||"";
+ if(document.getElementById("eveningRule"))eveningRule.value=S.routines?.evening||"";
+}
+
+function renderDaily(){
+ const items=["Prayer / Scripture","Clean room and reset space","Train or recover intentionally","Eat and hydrate with discipline","Complete one career-building action","No nicotine, weed, alcohol, or porn"];
+ const done=S.dailyChecks[dateKey()]||[];
+ document.getElementById("disciplineScore").textContent=Math.round(done.length/items.length*100)+"%";
+ document.getElementById("dailyChecklist").innerHTML=items.map((x,i)=>`<label class="check list-item"><input type="checkbox" data-daily="${i}" ${done.includes(i)?"checked":""}><div><strong>${x}</strong><br><span>${i===0?"Seek God before stimulation.":i===1?"External order supports internal clarity.":i===2?"Progress includes wise recovery.":"Keep your word today."}</span></div></label>`).join("");
+ document.querySelectorAll("[data-daily]").forEach(el=>el.onchange=()=>{let arr=S.dailyChecks[dateKey()]||[];const i=+el.dataset.daily;if(el.checked&&!arr.includes(i)){arr.push(i);addXP(5,"Daily discipline")}if(!el.checked)arr=arr.filter(x=>x!==i);S.dailyChecks[dateKey()]=arr;save()});
+}
+function streakText(d){if(!d)return["Not started","Set start date"];let days=daysSince(d),hrs=Math.floor((Date.now()-new Date(d))%86400000/3600000);return days?[`${days} day${days===1?"":"s"}`,`${hrs} additional hours`]:[`${hrs} hours`,"Building day one"]}
+function renderSobriety(){
+ document.getElementById("sobrietyGrid").innerHTML=sobrietyDefs.map(([id,ic,n])=>{let [a,b]=streakText(S.streaks[id]);return`<div class="card habit"><div>${ic}</div><h4>${n}</h4><div class="streak">${a}</div><div class="sub">${b}</div><div class="actions"><button class="btn secondary" onclick="setStreak('${id}')">${S.streaks[id]?"Edit":"Start"}</button><button class="btn danger" onclick="resetStreak('${id}')" ${S.streaks[id]?"":"disabled"}>Reset</button></div></div>`}).join("");
+}
+window.setStreak=id=>modal(`<h3>Set ${esc(sobrietyDefs.find(x=>x[0]===id)[2])} freedom date</h3><input id="streakDate" type="datetime-local"><div class="row" style="margin-top:12px"><button class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveStreak('${id}')">Save</button></div>`);
+window.saveStreak=id=>{const v=document.getElementById("streakDate").value;if(v){S.streaks[id]=new Date(v).toISOString();save()}closeModal()}
+window.resetStreak=id=>modal(`<h3>Reset ${sobrietyDefs.find(x=>x[0]===id)[2]} streak?</h3><p class="tiny">Record honestly, learn, and begin again immediately.</p><textarea id="resetWhy" placeholder="What triggered this, and what changes next?"></textarea><div class="row" style="margin-top:12px"><button class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="confirmReset('${id}')">Reset now</button></div>`);
+window.confirmReset=id=>{S.resets.push({id,date:new Date().toISOString(),note:document.getElementById("resetWhy").value});S.streaks[id]=new Date().toISOString();save();closeModal()}
+
+function renderSkills(){
+ const cards=skillDefs.map(([id,ic,n])=>{let st=skillStats(S.skills[id]);return`<div class="card skill-card"><div class="skill-head"><div><span class="skill-icon">${ic}</span> <strong>${n}</strong></div><div class="skill-level">Lv ${st.level}</div></div><div class="skill-meta"><span>${S.skills[id].xp} mastery XP</span><span>${st.sharp}% sharp</span></div><div class="progress"><div class="bar" style="width:${st.within}%"></div></div><div class="actions"><button class="btn primary" onclick="logSkill('${id}',15)">Practice · 15</button><button class="btn secondary" onclick="logSkill('${id}',30)">Deep work · 30</button></div></div>`}).join("");
+ document.getElementById("skillsGrid").innerHTML=cards;document.getElementById("skillPreview").innerHTML=cards;
+}
+window.logSkill=(id,xp)=>modal(`<h3>Log ${skillDefs.find(x=>x[0]===id)[2]}</h3><textarea id="skillNote" placeholder="What did you practice or learn?"></textarea><div class="row" style="margin-top:12px"><button class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="confirmSkill('${id}',${xp})">Add ${xp} XP</button></div>`);
+window.confirmSkill=(id,xp)=>{S.skills[id].xp+=xp;S.skills[id].last=new Date().toISOString();S.skills[id].sessions.push({xp,note:document.getElementById("skillNote").value,date:new Date().toISOString()});addXP(xp,skillDefs.find(x=>x[0]===id)[2]);save();closeModal()}
+
+function renderFaith(){
+ const v=verses[new Date().getDate()%verses.length];verseRef.textContent=v.ref;verseTheme.textContent=v.theme;verseText.textContent=v.text;
+ const f=S.faith[dateKey()]||{};gratitude.value=f.gratitude||"";humility.value=f.humility||"";surrender.value=f.surrender||"";obedience.value=f.obedience||"";
+}
+saveFaith.onclick=()=>{const already=!!S.faith[dateKey()];S.faith[dateKey()]={gratitude:gratitude.value,humility:humility.value,surrender:surrender.value,obedience:obedience.value,date:new Date().toISOString()};if(!already)addXP(20,"Spiritual inventory");save()}
+function renderBattle(){
+ battleVersesEl=document.getElementById("battleVerses");battleVersesEl.innerHTML=battleVerses.map(v=>`<div class="verse"><strong>${v[0]}</strong><p>${v[1]}</p></div>`).join("");
+ fearList.innerHTML=S.fears.length?S.fears.map((f,i)=>`<div class="card"><div class="list-top"><strong>${esc(f.title)}</strong><span>${f.done?"Conquered":"Active"} · ${f.xp} XP</span></div><p class="tiny">${esc(f.action)}</p>${f.done?"":`<button class="btn primary" onclick="completeFear(${i})">I did it</button>`}</div>`).join(""):`<div class="empty">Add the fear you are ready to walk toward.</div>`;
+}
+addFear.onclick=()=>{if(!fearTitle.value.trim())return;S.fears.push({title:fearTitle.value,action:fearAction.value,xp:+fearDifficulty.value,done:false});fearTitle.value=fearAction.value="";save()}
+window.completeFear=i=>{if(!S.fears[i].done){S.fears[i].done=true;addXP(S.fears[i].xp,"Courage challenge");save()}}
+startTimer.onclick=()=>{if(timerInt)return;timerInt=setInterval(()=>{timer--;updateTimer();if(timer<=0){clearInterval(timerInt);timerInt=null;alert("The wave passed. Choose freedom again.")}},1000)}
+resetTimer.onclick=()=>{clearInterval(timerInt);timerInt=null;timer=300;updateTimer()}
+function updateTimer(){document.getElementById("timer").textContent=`${String(Math.floor(timer/60)).padStart(2,"0")}:${String(timer%60).padStart(2,"0")}`}
+logUrge.onclick=()=>{const trigger=prompt("What triggered the urge?")||"";S.urges.push({trigger,date:new Date().toISOString()});addXP(15,"Urge survived");save()}
+
+function renderGoals(){
+ goalList.innerHTML=S.goals.length?S.goals.map((g,i)=>{let done=g.steps.filter(s=>s.done).length,pct=g.steps.length?done/g.steps.length*100:0;return`<div class="card tag-goal"><div class="list-top"><strong>${esc(g.title)}</strong><span>${done}/${g.steps.length} steps</span></div><p class="tiny">${esc(g.why)}</p><div class="progress"><div class="bar" style="width:${pct}%"></div></div><div style="margin-top:9px">${g.steps.map((s,j)=>`<label class="check list-item"><input type="checkbox" onchange="goalStep(${i},${j},this.checked)" ${s.done?"checked":""}><div><strong>${esc(s.text)}</strong><br><span>${s.done?"Completed · 20 XP":"Next proof point"}</span></div></label>`).join("")}</div></div>`}).join(""):`<div class="empty">Build the first ladder toward a meaningful goal.</div>`;
+}
+addGoal.onclick=()=>{if(!goalTitle.value.trim())return;S.goals.push({title:goalTitle.value,why:goalWhy.value,steps:goalSteps.value.split(",").map(x=>x.trim()).filter(Boolean).map(text=>({text,done:false}))});goalTitle.value=goalWhy.value=goalSteps.value="";save()}
+window.goalStep=(i,j,on)=>{let s=S.goals[i].steps[j];if(on&&!s.done)addXP(20,"Goal step");s.done=on;save()}
+function renderOrg(){
+ const groups={};S.org.forEach((x,i)=>(groups[x.category]??=[]).push({...x,i}));
+ orgList.innerHTML=Object.keys(groups).length?Object.entries(groups).map(([cat,items])=>`<div class="card tag-order"><h4>${cat}</h4>${items.map(x=>`<label class="check list-item"><input type="checkbox" onchange="toggleOrg(${x.i},this.checked)" ${x.done?"checked":""}><div><strong>${esc(x.text)}</strong><br><span>${x.done?"Complete":"Open inventory item"}</span></div></label>`).join("")}</div>`).join(""):`<div class="empty">Your inventories and systems will appear here.</div>`;
+}
+addOrg.onclick=()=>{if(!orgItem.value.trim())return;S.org.push({category:orgCategory.value,text:orgItem.value,done:false});orgItem.value="";save()}
+window.toggleOrg=(i,on)=>{if(on&&!S.org[i].done)addXP(5,"Organization");S.org[i].done=on;save()}
+
+function renderMoney(){
+ const assets=S.money.filter(x=>x.type==="Asset").reduce((a,b)=>a+b.amount,0),debts=S.money.filter(x=>x.type==="Debt").reduce((a,b)=>a+b.amount,0);
+ assetsTotal.textContent=formatMoney(assets);debtsTotal.textContent=formatMoney(debts);netWorth.textContent=formatMoney(assets-debts);
+ moneyList.innerHTML=S.money.map((x,i)=>`<div class="list-item"><div class="list-top"><strong>${esc(x.name)}</strong><span>${x.type}</span></div><div class="list-top"><span>${formatMoney(x.amount)}</span><button class="btn danger" onclick="removeMoney(${i})">Remove</button></div></div>`).join("");
+ wishList.innerHTML=S.wishes.map((x,i)=>{let p=x.cost?Math.min(100,x.saved/x.cost*100):0;return`<div class="list-item"><div class="list-top"><strong>${esc(x.name)}</strong><span>${formatMoney(x.saved)} / ${formatMoney(x.cost)}</span></div><div class="progress"><div class="bar" style="width:${p}%"></div></div><p class="tiny">${esc(x.reason)}</p></div>`}).join("");
+}
+addMoney.onclick=()=>{if(!moneyName.value.trim())return;S.money.push({type:moneyType.value,name:moneyName.value,amount:+moneyAmount.value||0});moneyName.value=moneyAmount.value="";save()}
+window.removeMoney=i=>{S.money.splice(i,1);save()}
+addWish.onclick=()=>{if(!wishName.value.trim())return;S.wishes.push({name:wishName.value,cost:+wishCost.value||0,saved:+wishSaved.value||0,reason:wishReason.value});wishName.value=wishCost.value=wishSaved.value=wishReason.value="";save()}
+
+function renderTravel(){
+ travelList.innerHTML=S.travel.length?S.travel.map(x=>`<div class="card tag-travel"><div class="list-top"><strong>${esc(x.title)}</strong><span>${esc(x.type)} · ${new Date(x.date).toLocaleDateString()}</span></div><div class="tiny">${esc(x.location)}</div><p style="white-space:pre-wrap">${esc(x.story)}</p></div>`).join(""):`<div class="empty">Your map begins with the first memory.</div>`;
+}
+addTravel.onclick=()=>{if(!travelTitle.value.trim())return;S.travel.unshift({type:travelType.value,title:travelTitle.value,location:travelLocation.value,story:travelStory.value,date:new Date().toISOString()});addXP(10,"Travel memory");travelTitle.value=travelLocation.value=travelStory.value="";save()}
+
+function renderJournals(){
+ ["faith","battle","growth","money","travel"].forEach(type=>{
+  const el=document.getElementById(type+"Entries"),arr=S.journals[type]||[];
+  el.innerHTML=arr.slice().reverse().slice(0,8).map(e=>`<div class="entry"><time>${new Date(e.date).toLocaleString()}</time><p>${esc(e.text)}</p></div>`).join("");
+ })
+}
+document.querySelectorAll("[data-journal]").forEach(b=>b.onclick=()=>{const type=b.dataset.journal,ta=document.getElementById(type+"Journal");if(!ta.value.trim())return;S.journals[type].push({text:ta.value,date:new Date().toISOString()});ta.value="";addXP(5,`${type} journal`);save()})
+
+growthTabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{growthTabs.querySelectorAll("button").forEach(x=>{x.className="btn secondary"});b.className="btn primary active";["skills","goals","organization"].forEach(t=>document.getElementById(t+"Tab").style.display=t===b.dataset.tab?"block":"none")})
+
+saveHumility.onclick=()=>{
+ const entry={date:new Date().toISOString(),validation:validationCheck.value,love:loveCheck.value,repentance:repentanceCheck.value,hidden:hiddenGoodCheck.value};
+ S.humility.push(entry);
+ validationCheck.value=loveCheck.value=repentanceCheck.value=hiddenGoodCheck.value="";
+ save();
+};
+toggleWilderness.onclick=()=>{
+ if(S.wilderness?.active){
+   if(confirm("End Wilderness Mode now?")){S.wilderness.active=false;save()}
+ }else{
+   const days=+wildernessDays.value,start=new Date(),end=new Date(start.getTime()+days*86400000);
+   S.wilderness={active:true,start:start.toISOString(),end:end.toISOString(),days};
+   save();
+ }
+};
+
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
+saveHumility.onclick=()=>{
+ const entry={date:new Date().toISOString(),validation:validationCheck.value,love:loveCheck.value,repentance:repentanceCheck.value,hidden:hiddenGoodCheck.value};
+ S.humility.push(entry);
+ validationCheck.value=loveCheck.value=repentanceCheck.value=hiddenGoodCheck.value="";
+ save();
+};
+toggleWilderness.onclick=()=>{
+ if(S.wilderness?.active){
+   if(confirm("End Wilderness Mode now?")){S.wilderness.active=false;save()}
+ }else{
+   const days=+wildernessDays.value,start=new Date(),end=new Date(start.getTime()+days*86400000);
+   S.wilderness={active:true,start:start.toISOString(),end:end.toISOString(),days};
+   save();
+ }
+};
+
+document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(b.dataset.view).classList.add("active");scrollTo({top:0,behavior:"smooth"})})
+
+addArchive.onclick=()=>{
+ if(!archiveTitle.value.trim())return;
+ S.archive.unshift({type:archiveType.value,title:archiveTitle.value,date:archiveDate.value||new Date().toISOString(),story:archiveStory.value});
+ addXP(10,"Life archive");
+ archiveTitle.value=archiveStory.value="";archiveDate.value="";
+ save();
+};
+archiveSearch.oninput=renderArchive;
+function addTracker(key,input){
+ if(!input.value.trim())return;
+ S.trackers[key].unshift({text:input.value,date:new Date().toISOString()});
+ input.value="";addXP(5,"Tracker progress");save();
+}
+addElectrical.onclick=()=>addTracker("electrical",electricalTopic);
+addPianoSong.onclick=()=>addTracker("piano",pianoSong);
+addEvent.onclick=()=>addTracker("events",eventTitle);
+addClient.onclick=()=>addTracker("clients",clientTitle);
+saveMorning.onclick=()=>{S.routines.morning=morningRule.value;save()};
+saveEvening.onclick=()=>{S.routines.evening=eveningRule.value;save()};
+voiceNote.onclick=()=>alert("Voice journaling requires the native iPhone build for reliable long-term storage. The button is reserved in the design.");
+
+saveName.onclick=()=>{S.name=nameInput.value.trim();save()}
+exportData.onclick=()=>{const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="freedom-os-backup.json";a.click();URL.revokeObjectURL(a.href)}
+eraseData.onclick=()=>{if(confirm("Erase every streak, entry, goal, financial item, and memory?")){localStorage.removeItem("freedomOS");S=structuredClone(defaultState);save()}}
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+render();
+</script>
+</body>
+</html>
