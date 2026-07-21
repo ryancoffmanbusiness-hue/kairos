@@ -1,38 +1,27 @@
-KAIROS v8 — SAFE & CALM
+KAIROS v10 — STRUCTURED NOTEBOOK
 
-Included:
-- True autosave
-- Cloud sync
-- 5-button phone navigation
-- City drawer
-- Quick Add
-- Local restore points
-- Trash and recovery
-- Seasonal modes
-- Weekly review
-- Annual review
-- Sync health strip
-- Backup import/export
+This is a ground-up rebuild around separate cloud records.
 
-UPLOAD TO THESE 3 PLATFORMS:
-1. GitHub — code
-2. Vercel — hosting
-3. Supabase — database and login
+What it includes:
+- Searchable notebook entries
+- Sections, topics, tags, dates
+- People profiles
+- Specific place pages
+- Inventory
+- Habits and sobriety streaks
+- Goals with steps
+- Manual finance tracking
+- Supabase cloud storage
+- iPhone, iPad, and PC access
 
-DEPLOY:
-1. Export your current KAIROS backup.
-2. In Supabase SQL Editor, run the updated SUPABASE_SETUP.sql.
-3. Upload all files from this ZIP to the root of GitHub.
-4. Commit.
-5. Wait for Vercel to say Ready.
-6. Open the Vercel URL with ?v=8.
-7. Sign in and test Quick Add.
-8. Confirm Settings says Synced.
-9. Open on iPhone and iPad with the same account.
+SETUP
+1. Supabase: SQL Editor > New query.
+2. Paste SUPABASE_SETUP_V10.sql and Run.
+3. GitHub: upload all files in this package to the repository root.
+4. Vercel: wait for deployment to become Ready.
+5. Open the Vercel URL with ?v=10.
+6. Sign in and begin using the structured app.
 
-NOT INCLUDED YET:
-- Native Face ID
-- Apple widgets
-- Audio recording
-- Photo cloud uploads
-Those require either additional Supabase Storage work or a native iOS app.
+IMPORTANT
+This is a new database architecture. Old v9 JSON data is not automatically migrated.
+Keep your old backup. A migration tool can be added separately.

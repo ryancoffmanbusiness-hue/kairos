@@ -3,988 +3,351 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07100d">
+<meta name="theme-color" content="#243129">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Freedom OS">
+<meta name="apple-mobile-web-app-title" content="KAIROS">
 <title>KAIROS</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{
- --bg:#1f2a24;--panel:#2a3730;--panel2:#34453b;--line:#52645a;--text:#f3ead8;--muted:#c0b8a8;
- --lime:#d8c7a3;--mint:#9db3a4;--gold:#e5c993;--red:#d88f7d;--blue:#9eb7b4;--violet:#b7a6bd;
- --shadow:0 20px 50px rgba(0,0,0,.28);--r:22px;
+ --bg:#1f2a24;--panel:#2b3931;--panel2:#34463b;--line:#586a5f;
+ --text:#f4ead8;--muted:#c1b8a7;--accent:#ddcda9;--accent2:#9fb5a5;
+ --danger:#d8917e;--gold:#e3c78e;--r:20px;
 }
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
-.app{max-width:820px;margin:auto;min-height:100vh;padding:16px 15px 110px}
-.top{display:flex;justify-content:space-between;align-items:center;margin:7px 3px 20px}
-.brand small,.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.66rem;font-weight:900;color:var(--mint)}
-.brand h1{margin:3px 0 0;font-size:1.65rem;letter-spacing:-.05em}.date{color:var(--muted);font-size:.78rem}
-.hero{padding:23px;border-radius:30px;background:linear-gradient(145deg,#3d5045,#223028);border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-80px;top:-90px;background:rgba(205,244,125,.07)}
-.hero h2{font-size:2rem;line-height:1.03;letter-spacing:-.055em;margin:9px 0 9px;max-width:600px}.hero p{color:var(--muted);margin:0;line-height:1.5;max-width:610px}
-.quote{margin-top:16px;padding:13px 14px;background:rgba(255,255,255,.035);border-left:3px solid var(--lime);border-radius:0 13px 13px 0;font-size:.9rem}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin:26px 4px 11px}.section-head h3{margin:0;font-size:1rem}.section-head span{font-size:.73rem;color:var(--muted)}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
-.card h3,.card h4{margin-top:0}.soft{background:var(--panel2)}
-.btn{border:0;border-radius:13px;padding:11px 13px;font-weight:850}.primary{background:var(--lime);color:#2b2b22}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:rgba(255,142,130,.12);color:#ffb1a8;border:1px solid rgba(255,142,130,.25)}
-input,textarea,select{width:100%;background:#253129;border:1px solid var(--line);color:var(--text);border-radius:13px;padding:12px;outline:none}textarea{min-height:84px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--mint)}
-.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.stack{display:grid;gap:10px}.tiny{font-size:.73rem;line-height:1.45;color:var(--muted)}
-.metric .num{font-size:1.55rem;font-weight:950;letter-spacing:-.05em}.metric .label{font-size:.7rem;color:var(--muted);margin-top:4px}
-.progress{height:9px;border-radius:999px;background:#1b241f;overflow:hidden;border:1px solid var(--line)}.bar{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--mint),var(--lime))}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:.7rem;color:var(--muted)}
-.xp-ring{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--lime) var(--pct),#172720 0);position:relative}
-.xp-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--panel)}.xp-ring div{z-index:1;text-align:center;font-weight:950}.xp-ring small{display:block;font-size:.58rem;color:var(--muted)}
-.habit h4{margin:11px 0 3px}.streak{font-size:1.35rem;font-weight:950}.sub{font-size:.7rem;color:var(--muted)}
-.actions{display:flex;gap:7px;margin-top:12px}.actions .btn{flex:1;padding:9px 7px;font-size:.75rem}
-.tag-faith{border-left:3px solid var(--gold)}.tag-money{border-left:3px solid var(--blue)}.tag-order{border-left:3px solid var(--mint)}.tag-goal{border-left:3px solid var(--violet)}.tag-fear{border-left:3px solid var(--red)}.tag-travel{border-left:3px solid var(--gold)}
-.list-item{padding:12px 0;border-bottom:1px solid var(--line)}.list-item:last-child{border:0}.list-top{display:flex;justify-content:space-between;gap:10px}.list-item strong{font-size:.9rem}.list-item span{font-size:.72rem;color:var(--muted)}
-.check{display:flex;gap:9px;align-items:flex-start}.check input{width:auto;margin-top:3px}
-.skill-card .skill-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.skill-icon{font-size:1.25rem}.skill-level{font-weight:950;color:var(--lime)}.skill-meta{display:flex;justify-content:space-between;margin:8px 0 6px;font-size:.69rem;color:var(--muted)}
-.entry{padding:11px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.entry time{font-size:.67rem;color:var(--muted)}.entry p{margin:5px 0 0;font-size:.83rem;line-height:1.45;white-space:pre-wrap}
-.verse{padding:15px;border-radius:16px;background:linear-gradient(145deg,rgba(244,206,120,.08),rgba(205,244,125,.04));border:1px solid rgba(244,206,120,.22)}.verse strong{color:var(--gold)}.verse p{margin:8px 0 0;line-height:1.5}
-.timer{font-size:2.8rem;font-weight:950;letter-spacing:-.07em}.steps{display:grid;gap:8px}.step{display:flex;gap:9px;font-size:.86rem}.step b{min-width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:rgba(205,244,125,.1);color:var(--lime)}
-.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:4px}.tabs button{white-space:nowrap}.tabs .active{background:var(--lime);color:#2b2b22}
+.app{max-width:940px;margin:auto;padding:14px 14px 110px}
+.top{display:flex;justify-content:space-between;align-items:center;margin:6px 3px 16px}
+.brand small{display:block;text-transform:uppercase;letter-spacing:.15em;color:var(--gold);font-size:.66rem;font-weight:800}
+.brand h1{font-family:Georgia,serif;letter-spacing:.15em;font-size:1.55rem;margin:3px 0 0}
+.sync{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.72rem}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}.dot.ok{background:var(--accent2)}.dot.err{background:var(--danger)}
+.hero,.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.hero{padding:22px;background:linear-gradient(145deg,#35483d,#27362e)}
+.hero h2{font-family:Georgia,serif;font-weight:500;font-size:1.75rem;line-height:1.15;margin:8px 0}.hero p{color:var(--muted);line-height:1.5;margin:0}
+.section{margin-top:20px}.section-head{display:flex;justify-content:space-between;align-items:end;margin:0 3px 9px}.section-head h3{margin:0;font-size:1rem}.section-head span{color:var(--muted);font-size:.72rem}
+.card{padding:15px}.stack{display:grid;gap:9px}.row{display:flex;gap:9px}.row>*{flex:1}
+input,textarea,select{width:100%;background:#223028;border:1px solid var(--line);color:var(--text);border-radius:13px;padding:12px;outline:none}
+textarea{min-height:96px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--accent2)}
+.btn{border:0;border-radius:13px;padding:11px 13px;font-weight:800}.primary{background:var(--accent);color:#2a3029}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:rgba(216,145,126,.13);color:#f0b3a3;border:1px solid rgba(216,145,126,.3)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.metric{padding:14px}.metric strong{display:block;font-size:1.35rem}.metric span{color:var(--muted);font-size:.7rem}
+.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{padding:7px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:.7rem}
+.entry{padding:13px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.entry .meta{color:var(--muted);font-size:.68rem}.entry h4{margin:4px 0 5px}.entry p{margin:0;line-height:1.45;white-space:pre-wrap}.entry-actions{display:flex;gap:7px;margin-top:10px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(31,42,36,.94);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:40}
+.nav-inner{max-width:940px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nav button{border:0;background:transparent;color:var(--muted);padding:8px 4px;border-radius:11px;font-size:.62rem;font-weight:800}.nav button span{display:block;font-size:1.05rem}.nav button.active{background:rgba(221,205,169,.09);color:var(--accent)}
 .view{display:none}.view.active{display:block}
-.nav{position:fixed;z-index:30;bottom:0;left:0;right:0;background:rgba(7,16,13,.91);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
-.nav-inner{max-width:820px;margin:auto;display:grid;grid-template-columns:repeat(8,1fr);gap:3px}.nav button{border:0;background:transparent;color:var(--muted);font-size:.61rem;font-weight:800;padding:7px 2px;border-radius:11px}.nav button span{display:block;font-size:1.05rem;margin-bottom:2px}.nav button.active{color:var(--lime);background:rgba(205,244,125,.08)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:60;display:none;align-items:end;justify-content:center}.modal.open{display:flex}.sheet{width:100%;max-width:820px;background:#2a3830;border:1px solid var(--line);border-radius:28px 28px 0 0;padding:21px 17px calc(21px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto}
-.empty{text-align:center;color:var(--muted);padding:18px}.danger-note{color:#ffb1a8}
-.soul-card{background:linear-gradient(145deg,rgba(244,206,120,.07),rgba(117,223,176,.04));border:1px solid rgba(244,206,120,.22)}
-.no-score{display:inline-flex;padding:5px 8px;border-radius:999px;background:rgba(244,206,120,.1);color:var(--gold);font-size:.66rem;font-weight:850}
-.wilderness{background:linear-gradient(145deg,#1b241b,#101914);border:1px solid rgba(205,244,125,.24)}
-.wilderness.active{box-shadow:0 0 0 2px rgba(205,244,125,.15),0 20px 50px rgba(0,0,0,.3)}
-.reflection-scale{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
-.reflection-scale button{padding:10px 4px;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text)}
-.reflection-scale button.active{background:var(--gold);color:#241d0d;border-color:var(--gold)}
-.balance-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.realm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.realm-card{position:relative;overflow:hidden}
-.realm-card:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;right:-35px;top:-35px;background:rgba(243,234,216,.05)}
-.realm-card h4{margin:10px 0 3px}.realm-icon{font-size:1.25rem}.realm-score{font-size:1.35rem;font-weight:950}
-.archive-card{background:linear-gradient(145deg,#33443a,#28352e);border:1px solid #607268}
-.timeline-item{position:relative;padding:12px 0 12px 20px;border-left:2px solid #65766b}
-.timeline-item:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;left:-5px;top:18px;background:var(--gold)}
-.photo-placeholder{height:150px;border-radius:16px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--muted);background:#26332c}
-.chip-row{display:flex;gap:7px;flex-wrap:wrap}
-.chip{padding:7px 9px;border-radius:999px;background:#3a4a40;border:1px solid var(--line);font-size:.69rem;color:var(--text)}
-.voice-btn{display:flex;align-items:center;justify-content:center;gap:8px}
-.study-tabs{display:flex;gap:7px;overflow:auto;padding-bottom:4px}
-.study-tabs button{white-space:nowrap}
-.study-panel{display:none}.study-panel.active{display:block}
-.lesson-card{background:#314239;border:1px solid #5b6e62;border-radius:18px;padding:15px}
-.lesson-card h4{margin:0 0 7px}
-.topic-list{display:grid;gap:9px}
-.topic-item{padding:11px 12px;border-radius:14px;background:#2a3830;border:1px solid #52645a}
-.topic-item strong{display:block;margin-bottom:4px}
-.topic-item p{margin:0;color:#c0b8a8;font-size:.76rem;line-height:1.45}
-.flashcard{min-height:150px;display:grid;place-items:center;text-align:center;padding:20px;border-radius:18px;background:#2b3a32;border:1px solid #607268}
-.flashcard .answer{display:none}.flashcard.revealed .question{display:none}.flashcard.revealed .answer{display:block}
-.chess-board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;max-width:320px;margin:auto;border:1px solid #5b6e62}
-.chess-board div{display:grid;place-items:center;font-size:1.15rem;background:#42554a;color:#f3ead8}
-.chess-board div:nth-child(16n+1),.chess-board div:nth-child(16n+3),.chess-board div:nth-child(16n+5),.chess-board div:nth-child(16n+7),.chess-board div:nth-child(16n+10),.chess-board div:nth-child(16n+12),.chess-board div:nth-child(16n+14),.chess-board div:nth-child(16n+16){background:#d8c7a3;color:#26352d}
-@media(max-width:520px){.realm-grid{grid-template-columns:1fr 1fr}}
-.entry-gate{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 18%,rgba(229,201,147,.10),transparent 34%),linear-gradient(180deg,#1e2923,#26352d 58%,#1f2a24);display:flex;align-items:center;justify-content:center;padding:22px}
-.entry-gate.hidden{display:none}.entry-inner{width:min(620px,100%);text-align:center}
-.entry-mark{width:82px;height:82px;margin:0 auto 22px;border:1px solid #85775f;border-radius:50%;display:grid;place-items:center;color:#e5c993;font-size:1.55rem}
-.entry-gate h1{font-family:Georgia,serif;font-weight:500;letter-spacing:.2em;margin:0 0 12px;font-size:2.15rem}
-.entry-question{font-family:Georgia,serif;font-size:1.35rem;line-height:1.45;color:#f3ead8;margin:18px 0}
-.entry-gate textarea{min-height:94px;background:rgba(20,31,26,.65)}
-.city-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.city-place{min-height:144px;text-align:left;position:relative;overflow:hidden;background:linear-gradient(145deg,#314239,#28372f)}
-.city-place:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;right:-45px;top:-45px;background:rgba(243,234,216,.04)}
-.city-place .place-icon{font-size:1.35rem}.city-place h3{margin:14px 0 5px}.city-place p{margin:0;color:#c0b8a8;font-size:.76rem;line-height:1.42}.city-place button{margin-top:12px}
-.rule-line{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.rule-line:last-child{border:0}
-.rule-number{color:var(--gold);font-family:Georgia,serif;min-width:24px}
-.garden-entry{padding:14px 0;border-bottom:1px solid var(--line)}.garden-entry:last-child{border:0}
-.garden-entry .kind{color:var(--gold);font-size:.67rem;text-transform:uppercase;letter-spacing:.12em}
-.city-subtitle{font-family:Georgia,serif;color:#e5c993}
-@media(max-width:520px){.city-grid{grid-template-columns:1fr 1fr}.entry-gate h1{font-size:1.8rem}.entry-question{font-size:1.18rem}}
-.bottom-five{grid-template-columns:repeat(5,1fr)!important}
-.quick-fab{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin:-18px auto 0;background:#d8c7a3;color:#26352d;font-size:1.5rem;border:4px solid #1f2a24}
-.drawer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.drawer-item{padding:14px;border-radius:16px;background:#314239;border:1px solid #52645a;text-align:left}
-.health-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.health-item{background:#314239;border:1px solid #52645a;border-radius:14px;padding:10px}
-.health-item strong{display:block;font-size:.92rem}.health-item span{font-size:.68rem;color:#c0b8a8}
-.badge-warn{color:#d88f7d}.badge-ok{color:#9db3a4}
-.restore-item{padding:12px 0;border-bottom:1px solid #52645a}.restore-item:last-child{border:0}
-.mode-card.active{outline:2px solid #d8c7a3}
-.quick-sheet .btn{width:100%}
-
-.auth-gate{position:fixed;inset:0;z-index:250;background:linear-gradient(180deg,#1f2a24,#26352d);display:flex;align-items:center;justify-content:center;padding:20px}
-.auth-gate.hidden{display:none}.auth-box{width:min(460px,100%);background:#2a3730;border:1px solid #52645a;border-radius:24px;padding:22px}
-.auth-box h2{font-family:Georgia,serif;margin:7px 0 6px}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
-.auth-tabs button.active{background:#d8c7a3;color:#2b2b22}.sync-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border-radius:999px;background:#34453b;border:1px solid #52645a;color:#c0b8a8;font-size:.7rem}
-.sync-dot{width:8px;height:8px;border-radius:50%;background:#e5c993}.sync-dot.error{background:#d88f7d}.sync-dot.ok{background:#9db3a4}
-
-@media(max-width:520px){.hero h2{font-size:1.72rem}.grid3{grid-template-columns:1fr 1fr}.nav button{font-size:.56rem}.card{padding:14px}}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:flex-end;justify-content:center;z-index:90}.modal.open{display:flex}
+.sheet{width:100%;max-width:940px;background:#29382f;border:1px solid var(--line);border-radius:28px 28px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.auth{position:fixed;inset:0;z-index:150;background:linear-gradient(180deg,#1f2a24,#2b3931);display:flex;align-items:center;justify-content:center;padding:20px}.auth.hidden{display:none}
+.auth-box{width:min(450px,100%);background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px}
+.auth-box h2{font-family:Georgia,serif}.tiny{font-size:.72rem;color:var(--muted);line-height:1.45}.empty{text-align:center;color:var(--muted);padding:20px}
+.list{display:grid;gap:9px}.list-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px}.list-card h4{margin:0 0 4px}.list-card p{margin:0;color:var(--muted);font-size:.8rem}
+.searchbar{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.filter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tag{display:inline-block;padding:4px 7px;border-radius:999px;background:#3a4d41;border:1px solid var(--line);font-size:.64rem;margin:3px 3px 0 0}
+@media(max-width:640px){.grid3{grid-template-columns:1fr 1fr}.filter-grid{grid-template-columns:1fr 1fr}.row{flex-direction:column}.grid2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
-<div class="auth-gate" id="authGate">
+<div class="auth" id="authGate">
   <div class="auth-box">
-    <div class="eyebrow">Private cloud access</div>
+    <small style="color:var(--gold);letter-spacing:.14em;text-transform:uppercase">God's appointed time</small>
     <h2>KAIROS</h2>
-    <p class="tiny">Sign in once, then your information will synchronize across your PC, iPhone, and iPad.</p>
-    <div class="auth-tabs">
-      <button class="btn primary active" id="signInTab">Sign in</button>
-      <button class="btn secondary" id="signUpTab">Create account</button>
-    </div>
+    <p class="tiny">Sign in once. Your notebook stays synced across your PC, iPhone, and iPad.</p>
     <div class="stack">
-      <input id="authEmail" type="email" autocomplete="email" placeholder="Email address">
-      <input id="authPassword" type="password" autocomplete="current-password" placeholder="Password — at least 8 characters">
-      <button class="btn primary" id="authSubmit">Sign in</button>
-      <div id="authMessage" class="tiny"></div>
+      <input id="authEmail" type="email" placeholder="Email">
+      <input id="authPassword" type="password" placeholder="Password">
+      <button class="btn primary" id="signInBtn">Sign in</button>
+      <button class="btn secondary" id="signUpBtn">Create account</button>
+      <div class="tiny" id="authMessage"></div>
     </div>
-  </div>
-</div>
-
-
-<div class="entry-gate" id="entryGate">
-  <div class="entry-inner">
-    <div class="entry-mark">✝</div>
-    <div class="eyebrow">God's appointed time</div>
-    <h1>KAIROS</h1>
-    <div class="date" id="gateDate"></div>
-    <p class="entry-question">What is God calling you to in this moment?</p>
-    <textarea id="callingInput" placeholder="Pray. Build. Forgive. Train. Rest. Serve. Be present."></textarea>
-    <button class="btn primary" id="enterKairos" style="width:100%;margin-top:12px">Enter KAIROS</button>
-    <button class="btn secondary" id="skipGate" style="width:100%;margin-top:8px">Enter quietly</button>
   </div>
 </div>
 
 <div class="app">
-<header class="top"><div class="brand"><small>A monk's spirit · A warrior's discipline</small><h1>KAIROS</h1></div><div class="date" id="today"></div></header>
+<header class="top">
+  <div class="brand"><small>What is God calling you to now?</small><h1>KAIROS</h1></div>
+  <div class="sync"><span class="dot" id="syncDot"></span><span id="syncText">Connecting</span></div>
+</header>
 
 <main>
-
 <section id="todayView" class="view active">
- <div class="hero">
-   <div class="eyebrow">God's appointed time</div>
-   <h2 id="heroTitle">What is God calling you to in this moment?</h2>
-   <p id="callingDisplay">Enter the city slowly. Seek God, train the body, master the craft, steward what you have, love deeply, and remember the life you are living.</p>
-   <div class="quote" id="dailyLine"></div>
- </div>
- <div class="section-head"><h3>The city of KAIROS</h3><span>Choose where this moment belongs</span></div>
- <div class="city-grid">
-   <div class="card city-place"><div class="place-icon">✝</div><h3>The Sanctuary</h3><p>Prayer, Scripture, surrender, gratitude, humility, Sabbath, and presence.</p><button class="btn secondary city-link" data-view="faithView">Enter</button></div>
-   <div class="card city-place"><div class="place-icon">🛡</div><h3>The Forge</h3><p>Sobriety, courage, running, Muay Thai, strength, recovery, and discipline.</p><button class="btn secondary city-link" data-view="battleView">Enter</button></div>
-   <div class="card city-place"><div class="place-icon">⚒</div><h3>The Workshop</h3><p>Electrical mastery, piano, film, editing, design, goals, and deliberate practice.</p><button class="btn secondary city-link" data-view="growthView">Enter</button></div>
-   <div class="card city-place"><div class="place-icon">◈</div><h3>The Steward's Hall</h3><p>Finances, assets, bills, purchases, inventory, career, and order.</p><button class="btn secondary city-link" data-view="moneyView">Enter</button></div>
-   <div class="card city-place"><div class="place-icon">△</div><h3>The Summit</h3><p>Travel, mountains, people met, bucket lists, places, and future expeditions.</p><button class="btn secondary city-link" data-view="worldView">Enter</button></div>
-   <div class="card city-place"><div class="place-icon">⌘</div><h3>The Lyceum</h3><p>Stoicism, space, quantum physics, chess, theology, philosophy, and curiosity.</p><button class="btn secondary city-link" data-view="studyView">Enter</button></div>
-   <div class="card city-place"><div class="place-icon">❦</div><h3>The Garden</h3><p>Relationships, beauty, songs, memories, family, love, and moments with no score.</p><button class="btn secondary city-link" data-view="gardenView">Enter</button></div>
-   <div class="card city-place"><div class="place-icon">▣</div><h3>Memento</h3><p>Your life timeline, annual reviews, testimony, answered prayers, and legacy.</p><button class="btn secondary city-link" data-view="archiveView">Enter</button></div>
- </div>
- <div class="section-head"><h3>Today’s measured work</h3><span id="levelLabel"></span></div>
- <div class="grid3">
-   <div class="card metric"><div class="num" id="totalXP">0</div><div class="label">Total XP</div></div>
-   <div class="card metric"><div class="num" id="todayXP">0</div><div class="label">XP earned today</div></div>
-   <div class="card metric"><div class="num" id="disciplineScore">0%</div><div class="label">Daily disciplines</div></div>
- </div>
- <div class="section-head"><h3>Non-negotiables</h3><span>Integrity before intensity</span></div><div class="card" id="dailyChecklist"></div>
- <div class="section-head"><h3>Freedom streaks</h3><span>Honesty over perfection</span></div><div class="grid2" id="sobrietyGrid"></div>
- <div class="section-head"><h3>Presence and perspective</h3><span class="no-score">No XP attached</span></div>
- <div class="card soul-card"><p class="tiny" style="margin-top:0">These protect you from confusing achievement with worth.</p><div id="presenceChecklist"></div></div>
- <div class="section-head"><h3>Your five measured realms</h3><span>Growth is measured; worth is not</span></div><div class="realm-grid" id="realmGrid"></div>
+  <div class="hero">
+    <small style="color:var(--gold);letter-spacing:.13em;text-transform:uppercase">Today</small>
+    <h2>Record the life you are actually living.</h2>
+    <p>KAIROS is now structured as a real notebook: each entry has a section, topic, date, tags, people, and place.</p>
+  </div>
+  <div class="section">
+    <div class="section-head"><h3>Quick capture</h3><span>Saved as a searchable record</span></div>
+    <div class="card stack">
+      <input id="quickTitle" placeholder="Title">
+      <textarea id="quickBody" placeholder="Prayer, lesson, memory, struggle, thought, plan..."></textarea>
+      <div class="grid2">
+        <select id="quickSection">
+          <option>Sanctuary</option><option>Forge</option><option>Workshop</option><option>Stewardship</option><option>Summit</option><option>Lyceum</option><option>Garden</option><option>Memento</option><option>Observatory</option>
+        </select>
+        <input id="quickTopic" placeholder="Topic, e.g. humility">
+      </div>
+      <input id="quickTags" placeholder="Tags separated by commas">
+      <button class="btn primary" id="quickSave">Save entry</button>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-head"><h3>Overview</h3><span>Your archive</span></div>
+    <div class="grid3">
+      <div class="card metric"><strong id="entryCount">0</strong><span>Entries</span></div>
+      <div class="card metric"><strong id="peopleCount">0</strong><span>People</span></div>
+      <div class="card metric"><strong id="placeCount">0</strong><span>Places</span></div>
+      <div class="card metric"><strong id="inventoryCount">0</strong><span>Inventory items</span></div>
+      <div class="card metric"><strong id="habitCount">0</strong><span>Habits</span></div>
+      <div class="card metric"><strong id="goalCount">0</strong><span>Goals</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-head"><h3>Recent entries</h3><span>Newest first</span></div>
+    <div class="card" id="recentEntries"></div>
+  </div>
 </section>
 
-<section id="faithView" class="view"><div class="section-head"><h3 class="city-subtitle">The Sanctuary</h3><span>Sacred ground · no performance required</span></div>
- <div class="hero tag-faith"><div class="eyebrow">Abide before you achieve</div><h2>“Apart from me ye can do nothing.”</h2><p>Begin with surrender, gratitude, humility, truth, and obedience—not performance.</p></div>
- <div class="section-head"><h3>Word for today</h3><span id="verseRef"></span></div>
- <div class="verse"><strong id="verseTheme"></strong><p id="verseText"></p></div>
- <div class="section-head"><h3>Daily spiritual inventory</h3><span>Private and honest</span></div>
- <div class="card stack">
-   <textarea id="gratitude" placeholder="Three gifts I received today—even ordinary ones..."></textarea>
-   <textarea id="humility" placeholder="Where did ego, pride, comparison, resentment, or self-importance appear?"></textarea>
-   <textarea id="surrender" placeholder="What am I trying to control that I need to surrender to Christ?"></textarea>
-   <textarea id="obedience" placeholder="What is the next faithful action I already know I should take?"></textarea>
-   <button class="btn primary" id="saveFaith">Save spiritual inventory · +20 XP</button>
- </div>
- 
- <div class="section-head"><h3>Weekly humility check</h3><span class="no-score">No XP · answer slowly</span></div>
- <div class="card soul-card stack">
-   <textarea id="validationCheck" placeholder="Where have I been seeking applause, attention, status, control, or comparison?"></textarea>
-   <textarea id="loveCheck" placeholder="Am I becoming more loving, patient, truthful, generous, and present—or merely more impressive?"></textarea>
-   <textarea id="repentanceCheck" placeholder="Where do I need to repent, apologize, forgive, or make something right?"></textarea>
-   <textarea id="hiddenGoodCheck" placeholder="What good can I do this week that nobody needs to know about?"></textarea>
-   <button class="btn secondary" id="saveHumility">Save weekly humility reflection</button>
- </div>
- <div class="section-head"><h3>Enter the wilderness</h3><span>Intentional reset mode</span></div>
- <div class="card wilderness" id="wildernessCard">
-   <div class="list-top"><div><strong>Wilderness Mode</strong><div class="tiny">A defined season of reduced stimulation, prayer, training, reading, and honest reflection.</div></div><span id="wildernessStatus">Inactive</span></div>
-   <div class="row" style="margin-top:12px"><select id="wildernessDays"><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option><option value="40">40 days</option></select><button class="btn primary" id="toggleWilderness">Begin</button></div>
-   <div id="wildernessDetails" class="tiny" style="margin-top:12px"></div>
- </div>
-<div class="section-head"><h3>Prayer and reflection journal</h3><span>Dated automatically</span></div>
- <div class="card"><textarea id="faithJournal" placeholder="Prayer, confession, questions, gratitude, Scripture, or what God is teaching you..."></textarea><button class="btn secondary" data-journal="faith" style="width:100%;margin-top:9px">Add entry</button><div id="faithEntries"></div></div>
+<section id="notebookView" class="view">
+  <div class="searchbar">
+    <input id="globalSearch" placeholder="Search everything: people, places, topics, tags, text...">
+  </div>
+  <div class="section">
+    <div class="section-head"><h3>Notebook</h3><span>Filter your archive</span></div>
+    <div class="filter-grid">
+      <select id="filterSection"><option value="">All sections</option><option>Sanctuary</option><option>Forge</option><option>Workshop</option><option>Stewardship</option><option>Summit</option><option>Lyceum</option><option>Garden</option><option>Memento</option><option>Observatory</option></select>
+      <input id="filterTopic" placeholder="Topic">
+      <input id="filterPerson" placeholder="Person">
+      <input id="filterPlace" placeholder="Place">
+    </div>
+  </div>
+  <div class="section"><div class="card" id="notebookResults"></div></div>
 </section>
 
-<section id="battleView" class="view"><div class="section-head"><h3 class="city-subtitle">The Forge</h3><span>Tempered through truth and courage</span></div>
- <div class="card tag-fear">
-   <div class="eyebrow">Craving protocol</div><h3>Do not negotiate with the urge.</h3>
-   <div class="verse"><strong>Temptation</strong><p>“God is faithful, who will not suffer you to be tempted above that ye are able.” — 1 Corinthians 10:13</p></div>
-   <div class="timer" id="timer">05:00</div>
-   <div class="row"><button class="btn primary" id="startTimer">Start reset</button><button class="btn secondary" id="resetTimer">Reset</button></div>
-   <div class="steps" style="margin-top:15px">
-    <div class="step"><b>1</b><div>Leave the room, app, store, or situation immediately.</div></div>
-    <div class="step"><b>2</b><div>Pray plainly: “Jesus Christ, keep me present and lead me out.”</div></div>
-    <div class="step"><b>3</b><div>Drink water, breathe slowly, and move your body.</div></div>
-    <div class="step"><b>4</b><div>Name the trigger without shame: stress, loneliness, boredom, anger, fatigue, ego, or habit.</div></div>
-    <div class="step"><b>5</b><div>Contact someone safe; secrecy strengthens compulsion.</div></div>
-   </div>
-   <button class="btn danger" id="logUrge" style="width:100%;margin-top:12px">I survived this urge · +15 XP</button>
- </div>
- <div class="section-head"><h3>Battle verses</h3><span>Read aloud</span></div>
- <div class="stack" id="battleVerses"></div>
- <div class="section-head"><h3>Fears and discomfort</h3><span>Courage is trained</span></div>
- <div class="card stack">
-   <input id="fearTitle" placeholder="Fear or avoided discomfort">
-   <textarea id="fearAction" placeholder="Smallest courageous action that moves directly toward it"></textarea>
-   <select id="fearDifficulty"><option value="10">Small discomfort · 10 XP</option><option value="25">Meaningful challenge · 25 XP</option><option value="50">Major courage act · 50 XP</option></select>
-   <button class="btn primary" id="addFear">Add fear challenge</button>
-   <div id="fearList"></div>
- </div>
- <div class="card" style="margin-top:11px"><textarea id="battleJournal" placeholder="What temptation, fear, or internal battle am I facing?"></textarea><button class="btn secondary" data-journal="battle" style="width:100%;margin-top:9px">Add battle entry</button><div id="battleEntries"></div></div>
+<section id="peopleView" class="view">
+  <div class="section-head"><h3>People</h3><span>Profiles linked to memories</span></div>
+  <div class="card stack">
+    <input id="personName" placeholder="Name">
+    <input id="personRelationship" placeholder="Relationship">
+    <input id="personMet" placeholder="Where or how you met">
+    <textarea id="personNotes" placeholder="Small details, stories, what matters about them..."></textarea>
+    <button class="btn primary" id="addPerson">Create person profile</button>
+  </div>
+  <div class="section"><div class="list" id="peopleList"></div></div>
 </section>
 
-<section id="growthView" class="view"><div class="section-head"><h3 class="city-subtitle">The Workshop</h3><span>Mastery is built here</span></div>
- <div class="tabs" id="growthTabs">
-  <button class="btn primary active" data-tab="skills">Skills</button>
-  <button class="btn secondary" data-tab="goals">Goals</button>
-  <button class="btn secondary" data-tab="organization">Organization</button>
- </div>
- <div id="skillsTab">
-   <div class="section-head"><h3>Mastery paths</h3><span>Log deliberate practice</span></div>
-   <div class="grid2" id="skillsGrid"></div>
-   <div class="card" style="margin-top:11px"><textarea id="growthJournal" placeholder="What did I learn, practice, struggle with, or understand better today?"></textarea><button class="btn secondary" data-journal="growth" style="width:100%;margin-top:9px">Add growth entry</button><div id="growthEntries"></div></div>
- </div>
- <div id="goalsTab" style="display:none">
-   <div class="section-head"><h3>Goals</h3><span>Break ambition into proof</span></div>
-   <div class="card stack">
-    <input id="goalTitle" placeholder="Goal">
-    <textarea id="goalWhy" placeholder="Why this matters">
-    </textarea><input id="goalSteps" placeholder="Steps separated by commas">
-    <button class="btn primary" id="addGoal">Create goal</button>
-   </div>
-   <div class="stack" id="goalList" style="margin-top:11px"></div>
- </div>
- <div id="organizationTab" style="display:none">
-   <div class="section-head"><h3>Life inventory</h3><span>Order creates capacity</span></div>
-   <div class="card stack">
-    <select id="orgCategory"><option>Cleanliness</option><option>Bills</option><option>Equipment</option><option>Diet</option><option>Vitamins</option><option>Notes</option><option>Schedule</option><option>Items</option></select>
-    <input id="orgItem" placeholder="Add item, task, inventory check, or non-negotiable">
-    <button class="btn primary" id="addOrg">Add to inventory</button>
-   </div>
-   <div class="stack" id="orgList" style="margin-top:11px"></div>
- </div>
+<section id="placesView" class="view">
+  <div class="section-head"><h3>Places</h3><span>Specific locations and details</span></div>
+  <div class="card stack">
+    <input id="placeName" placeholder="Specific place">
+    <div class="grid2"><input id="placeCity" placeholder="City / region"><input id="placeCountry" placeholder="Country"></div>
+    <input id="placeDates" placeholder="Visit date or range">
+    <textarea id="placeDetails" placeholder="Small details, memories, sounds, people, lessons, return plans..."></textarea>
+    <button class="btn primary" id="addPlace">Save place</button>
+  </div>
+  <div class="section"><div class="list" id="placesList"></div></div>
 </section>
 
-<section id="moneyView" class="view"><div class="section-head"><h3 class="city-subtitle">The Steward's Hall</h3><span>Order what has been entrusted to you</span></div>
- <div class="hero tag-money"><div class="eyebrow">Stewardship over impulse</div><h2>Know what you own, owe, need, and are building.</h2><p>This page organizes decisions. It does not replace licensed financial, tax, or investment advice.</p></div>
- <div class="section-head"><h3>Net-worth snapshot</h3><span>Update manually</span></div>
- <div class="grid3"><div class="card metric"><div class="num" id="assetsTotal">$0</div><div class="label">Assets</div></div><div class="card metric"><div class="num" id="debtsTotal">$0</div><div class="label">Debts</div></div><div class="card metric"><div class="num" id="netWorth">$0</div><div class="label">Net worth</div></div></div>
- <div class="section-head"><h3>Assets and debts</h3><span>Cash · investments · balances</span></div>
- <div class="card stack">
-   <div class="row"><select id="moneyType"><option>Asset</option><option>Debt</option></select><input id="moneyName" placeholder="Account or balance"></div>
-   <input id="moneyAmount" type="number" step="0.01" placeholder="Current value">
-   <button class="btn primary" id="addMoney">Add financial item</button>
-   <div id="moneyList"></div>
- </div>
- <div class="section-head"><h3>Purchase runway</h3><span>Buy intentionally</span></div>
- <div class="card stack">
-   <input id="wishName" placeholder="Item or experience">
-   <div class="row"><input id="wishCost" type="number" placeholder="Cost"><input id="wishSaved" type="number" placeholder="Saved"></div>
-   <textarea id="wishReason" placeholder="Why do I want this? Does it serve my calling, craft, health, or relationships?"></textarea>
-   <button class="btn primary" id="addWish">Add purchase goal</button>
-   <div id="wishList"></div>
- </div>
- <div class="section-head"><h3>Investment compass</h3><span>Decision guardrails</span></div>
- <div class="card tiny">
-   <strong>Before investing:</strong> protect essential bills, keep an emergency reserve, understand fees and taxes, diversify, avoid leverage you do not fully understand, and do not invest money needed soon. Record your thesis and time horizon before buying; review it when calm, not during market emotion.
- </div>
- <div class="card" style="margin-top:11px"><textarea id="moneyJournal" placeholder="Financial decisions, investment thesis, purchase reflection, bill notes..."></textarea><button class="btn secondary" data-journal="money" style="width:100%;margin-top:9px">Add money entry</button><div id="moneyEntries"></div></div>
-</section>
+<section id="systemsView" class="view">
+  <div class="section-head"><h3>Systems</h3><span>Inventory, habits, goals, finances</span></div>
+  <div class="chips">
+    <button class="btn secondary systemTab active" data-tab="inventory">Inventory</button>
+    <button class="btn secondary systemTab" data-tab="habits">Habits</button>
+    <button class="btn secondary systemTab" data-tab="goals">Goals</button>
+    <button class="btn secondary systemTab" data-tab="finance">Finance</button>
+  </div>
 
-<section id="worldView" class="view"><div class="section-head"><h3 class="city-subtitle">The Summit</h3><span>Adventure, creation, and encounter</span></div>
- <div class="hero tag-travel"><div class="eyebrow">The world as testimony</div><h2>Remember the places, people, and moments that changed you.</h2><p>Build a living map of where you have been and who you became there.</p></div>
- <div class="section-head"><h3>Add a memory</h3><span>Place or person</span></div>
- <div class="card stack">
-   <select id="travelType"><option>Place</option><option>Person</option><option>Moment</option></select>
-   <input id="travelTitle" placeholder="Name">
-   <input id="travelLocation" placeholder="Location">
-   <textarea id="travelStory" placeholder="What happened? What did this teach you? What do you never want to forget?"></textarea>
-   <button class="btn primary" id="addTravel">Save memory · +10 XP</button>
- </div>
- <div class="stack" id="travelList" style="margin-top:11px"></div>
- <div class="card" style="margin-top:11px"><textarea id="travelJournal" placeholder="Travel dreams, routes, people to revisit, cultural reflections..."></textarea><button class="btn secondary" data-journal="travel" style="width:100%;margin-top:9px">Add travel entry</button><div id="travelEntries"></div></div>
-</section>
+  <div id="inventoryTab" class="systemPanel section">
+    <div class="card stack">
+      <div class="grid2"><select id="invCategory"><option>Electrical tools</option><option>Camera equipment</option><option>Travel gear</option><option>Vitamins</option><option>Food</option><option>Documents</option><option>Vehicle</option><option>Household</option><option>Clothing</option><option>Other</option></select><input id="invName" placeholder="Item"></div>
+      <div class="grid3"><input id="invQty" type="number" placeholder="Qty"><input id="invLocation" placeholder="Location"><input id="invCondition" placeholder="Condition"></div>
+      <div class="grid2"><input id="invCost" type="number" placeholder="Cost"><input id="invNext" placeholder="Replace/check date"></div>
+      <textarea id="invNotes" placeholder="Notes"></textarea>
+      <button class="btn primary" id="addInventory">Add inventory item</button>
+    </div>
+    <div class="section"><div class="list" id="inventoryList"></div></div>
+  </div>
 
+  <div id="habitsTab" class="systemPanel section" style="display:none">
+    <div class="card stack">
+      <input id="habitName" placeholder="Habit or sobriety category">
+      <select id="habitType"><option>Daily habit</option><option>Sobriety streak</option><option>Weekly practice</option></select>
+      <input id="habitStart" type="datetime-local">
+      <button class="btn primary" id="addHabit">Add habit</button>
+    </div>
+    <div class="section"><div class="list" id="habitList"></div></div>
+  </div>
 
-<section id="archiveView" class="view">
- <div class="hero archive-card">
-   <div class="eyebrow">Your private life archive</div>
-   <h2>Build the record you will be grateful to read decades from now.</h2>
-   <p>Capture prayers, races, fights, electrical milestones, songs, films, homes, people, places, and the quiet days that shaped you.</p>
- </div>
+  <div id="goalsTab" class="systemPanel section" style="display:none">
+    <div class="card stack">
+      <input id="goalTitleInput" placeholder="Goal">
+      <select id="goalSection"><option>Sanctuary</option><option>Forge</option><option>Workshop</option><option>Stewardship</option><option>Summit</option><option>Lyceum</option></select>
+      <textarea id="goalWhyInput" placeholder="Why this matters"></textarea>
+      <input id="goalStepsInput" placeholder="Steps separated by commas">
+      <button class="btn primary" id="addGoalBtn">Create goal</button>
+    </div>
+    <div class="section"><div class="list" id="goalsList"></div></div>
+  </div>
 
- <div class="section-head"><h3>Life timeline</h3><span>Searchable memories</span></div>
- <div class="card stack">
-   <div class="row"><select id="archiveType"><option>Prayer answered</option><option>Electrical milestone</option><option>Muay Thai fight</option><option>Race</option><option>Piano repertoire</option><option>Kairos client</option><option>House project</option><option>Family moment</option><option>Health milestone</option><option>Adventure</option><option>Other</option></select><input id="archiveTitle" placeholder="Title"></div>
-   <input id="archiveDate" type="date">
-   <textarea id="archiveStory" placeholder="What happened, why it mattered, and what you learned..."></textarea>
-   <button class="btn primary" id="addArchive">Add to life timeline · +10 XP</button>
- </div>
- <div class="card" style="margin-top:11px"><input id="archiveSearch" placeholder="Search your archive"><div id="archiveTimeline"></div></div>
-
- <div class="section-head"><h3>Specialized trackers</h3><span>Your crafts and callings</span></div>
- <div class="grid2">
-   <div class="card"><h4>Electrical apprenticeship</h4><input id="electricalTopic" placeholder="Code topic, task, skill, or milestone"><button class="btn secondary" id="addElectrical" style="width:100%;margin-top:8px">Log progress</button><div id="electricalList"></div></div>
-   <div class="card"><h4>Piano repertoire</h4><input id="pianoSong" placeholder="Song or piece"><button class="btn secondary" id="addPianoSong" style="width:100%;margin-top:8px">Add repertoire</button><div id="pianoList"></div></div>
-   <div class="card"><h4>Fight and race records</h4><input id="eventTitle" placeholder="Fight, race, or competition"><button class="btn secondary" id="addEvent" style="width:100%;margin-top:8px">Add event</button><div id="eventList"></div></div>
-   <div class="card"><h4>Kairos Visions</h4><input id="clientTitle" placeholder="Client or creative project"><button class="btn secondary" id="addClient" style="width:100%;margin-top:8px">Add project</button><div id="clientList"></div></div>
- </div>
-
- <div class="section-head"><h3>Morning and evening rule</h3><span>Custom routines</span></div>
- <div class="grid2">
-   <div class="card"><h4>Morning</h4><textarea id="morningRule" placeholder="Prayer, water, Scripture, training, planning..."></textarea><button class="btn secondary" id="saveMorning" style="width:100%;margin-top:8px">Save morning rule</button></div>
-   <div class="card"><h4>Evening</h4><textarea id="eveningRule" placeholder="Review, gratitude, cleanup, reading, sleep preparation..."></textarea><button class="btn secondary" id="saveEvening" style="width:100%;margin-top:8px">Save evening rule</button></div>
- </div>
-
- <div class="section-head"><h3>Voice and photo journal</h3><span>Prototype placeholders</span></div>
- <div class="card stack">
-   <div class="photo-placeholder">Photo storage will be native/iCloud in the iPhone build</div>
-   <button class="btn secondary voice-btn" id="voiceNote">🎙 Record voice reflection</button>
-   <p class="tiny">Browser prototypes cannot securely preserve large photo and audio libraries long-term. The native version should store these as files in your private iCloud container.</p>
- </div>
-
- <div class="section-head"><h3>Future integration map</h3><span>Native iPhone stage</span></div>
- <div class="card">
-   <div class="chip-row">
-    <span class="chip">Face ID</span><span class="chip">Encrypted iCloud</span><span class="chip">Apple Watch</span><span class="chip">Lock Screen widgets</span><span class="chip">Prayer reminders</span><span class="chip">Voice journaling</span><span class="chip">Camera uploads</span><span class="chip">GPS travel pins</span><span class="chip">Searchable archive</span><span class="chip">Automatic backups</span>
-   </div>
- </div>
-</section>
-
-
-<section id="studyView" class="view"><div class="section-head"><h3 class="city-subtitle">The Lyceum</h3><span>A lifelong school of wisdom</span></div>
-  <div class="hero"><div class="eyebrow">The Lyceum</div><h2>Study the order of the mind, the cosmos, and the game.</h2><p>Learn slowly, question honestly, and turn curiosity into durable understanding.</p></div>
-  <div class="section-head"><h3>Learning paths</h3><span>Knowledge becomes part of the Craftsman realm</span></div>
-  <div class="grid3"><div class="card metric"><div class="num" id="studyXP">0</div><div class="label">Study XP</div></div><div class="card metric"><div class="num" id="studySessions">0</div><div class="label">Study sessions</div></div><div class="card metric"><div class="num" id="studyTopics">0</div><div class="label">Topics completed</div></div></div>
-  <div class="study-tabs" id="studyTabs" style="margin-top:16px"><button class="btn primary active" data-study="stoicism">Stoicism</button><button class="btn secondary" data-study="space">Space</button><button class="btn secondary" data-study="quantum">Quantum Physics</button><button class="btn secondary" data-study="chess">Chess</button></div>
-  <div id="stoicismStudy" class="study-panel active"><div class="section-head"><h3>Stoicism</h3><span>Character under pressure</span></div><div class="lesson-card"><h4>The dichotomy of control</h4><p class="tiny">Separate what belongs to your choices from what belongs to circumstance. Your judgments, intentions, and actions are yours; outcomes, reputation, weather, and other people are not fully yours.</p><button class="btn primary complete-topic" data-path="stoicism" data-topic="Dichotomy of control" style="margin-top:10px">Complete lesson · +15 XP</button></div><div class="topic-list" style="margin-top:10px"><div class="topic-item"><strong>Negative visualization</strong><p>Briefly imagine losing an ordinary blessing so gratitude becomes vivid rather than automatic.</p></div><div class="topic-item"><strong>View from above</strong><p>Zoom out mentally from the present conflict to your city, the earth, and the scale of history.</p></div><div class="topic-item"><strong>Voluntary discomfort</strong><p>Choose measured discomfort to prove that comfort is useful but not your master.</p></div><div class="topic-item"><strong>Virtue over applause</strong><p>Measure the quality of your conduct, not whether others reward or understand it.</p></div></div><div class="card" style="margin-top:11px"><textarea id="stoicismNote" placeholder="What would a wise, courageous, just, and temperate response look like today?"></textarea><button class="btn secondary study-note" data-path="stoicism" style="width:100%;margin-top:9px">Save Stoic reflection · +5 XP</button><div id="stoicismNotes"></div></div></div>
-  <div id="spaceStudy" class="study-panel"><div class="section-head"><h3>Space</h3><span>Scale, gravity, stars, and time</span></div><div class="lesson-card"><h4>Cosmic scale</h4><p class="tiny">A light-year measures distance, not time: it is how far light travels in one year. Because light takes time to arrive, looking deeper into space also means looking further into the past.</p><button class="btn primary complete-topic" data-path="space" data-topic="Cosmic scale" style="margin-top:10px">Complete lesson · +15 XP</button></div><div class="topic-list" style="margin-top:10px"><div class="topic-item"><strong>Gravity</strong><p>In general relativity, mass and energy shape spacetime, and objects follow the resulting geometry.</p></div><div class="topic-item"><strong>Stars</strong><p>Stars shine because nuclear fusion converts a small amount of mass into energy in their cores.</p></div><div class="topic-item"><strong>Black holes</strong><p>A black hole is a region where spacetime curvature creates an event horizon beyond which signals cannot return.</p></div><div class="topic-item"><strong>Expansion</strong><p>Cosmic expansion means distances between sufficiently separated galaxies increase as spacetime evolves.</p></div></div><div class="card" style="margin-top:11px"><textarea id="spaceNote" placeholder="Questions, analogies, observations, or concepts I want to revisit..."></textarea><button class="btn secondary study-note" data-path="space" style="width:100%;margin-top:9px">Save space notes · +5 XP</button><div id="spaceNotes"></div></div></div>
-  <div id="quantumStudy" class="study-panel"><div class="section-head"><h3>Quantum physics</h3><span>Probabilities, states, and measurement</span></div><div class="lesson-card"><h4>Quantum states are not tiny classical objects</h4><p class="tiny">Quantum theory predicts probabilities for measurement outcomes. A system can be described by a superposition of possible states, but this does not mean it is simply hiding one ordinary classical answer from us.</p><button class="btn primary complete-topic" data-path="quantum" data-topic="Quantum states" style="margin-top:10px">Complete lesson · +15 XP</button></div><div class="topic-list" style="margin-top:10px"><div class="topic-item"><strong>Wavefunction</strong><p>A mathematical object used to calculate probabilities for possible measurement results.</p></div><div class="topic-item"><strong>Uncertainty</strong><p>Some pairs of physical quantities cannot simultaneously have arbitrarily precise values in a quantum state.</p></div><div class="topic-item"><strong>Entanglement</strong><p>Joint quantum states can contain correlations that cannot be explained by assigning independent local properties.</p></div><div class="topic-item"><strong>Decoherence</strong><p>Interaction with the environment suppresses observable interference and helps explain classical-looking behavior.</p></div></div><div class="flashcard" id="quantumFlashcard" style="margin-top:11px"><div class="question"><strong>What does the uncertainty principle say?</strong><p class="tiny">Tap to reveal</p></div><div class="answer"><strong>It limits the simultaneous precision of certain pairs of observables.</strong><p class="tiny">It is not merely a flaw in measuring equipment.</p></div></div><div class="card" style="margin-top:11px"><textarea id="quantumNote" placeholder="Write the concept in your own words. What still feels confusing?"></textarea><button class="btn secondary study-note" data-path="quantum" style="width:100%;margin-top:9px">Save quantum notes · +5 XP</button><div id="quantumNotes"></div></div></div>
-  <div id="chessStudy" class="study-panel"><div class="section-head"><h3>Chess</h3><span>Calculation, patterns, and discipline</span></div><div class="grid2"><div class="card metric"><div class="num" id="chessRating">400</div><div class="label">Current rating</div></div><div class="card metric"><div class="num" id="chessPuzzles">0</div><div class="label">Puzzles logged</div></div></div><div class="lesson-card" style="margin-top:11px"><h4>Before every move</h4><p class="tiny">Check forcing moves in order: checks, captures, and threats. Then ask what your opponent is threatening and whether any piece is undefended.</p><button class="btn primary complete-topic" data-path="chess" data-topic="Forcing move scan" style="margin-top:10px">Complete lesson · +15 XP</button></div><div class="chess-board" aria-label="Decorative chess board" style="margin-top:11px"><div>♜</div><div>♞</div><div>♝</div><div>♛</div><div>♚</div><div>♝</div><div>♞</div><div>♜</div><div>♟</div><div>♟</div><div>♟</div><div>♟</div><div>♟</div><div>♟</div><div>♟</div><div>♟</div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div>♙</div><div>♙</div><div>♙</div><div>♙</div><div>♙</div><div>♙</div><div>♙</div><div>♙</div><div>♖</div><div>♘</div><div>♗</div><div>♕</div><div>♔</div><div>♗</div><div>♘</div><div>♖</div></div><div class="card stack" style="margin-top:11px"><input id="chessRatingInput" type="number" placeholder="Update chess rating"><input id="chessPuzzleInput" placeholder="Puzzle theme or lesson learned"><button class="btn primary" id="logChess">Log chess study · +10 XP</button><textarea id="chessNote" placeholder="Opening notes, tactical mistakes, endgame ideas, or game review..."></textarea><button class="btn secondary study-note" data-path="chess">Save chess notes · +5 XP</button><div id="chessNotes"></div></div></div>
-</section>
-
-
-<section id="gardenView" class="view">
- <div class="hero tag-travel"><div class="eyebrow">The Garden</div><h2>Protect what is beautiful and cannot be reduced to progress.</h2><p>People, songs, places, tenderness, family stories, poetry, laughter, grief, and the moments you never want achievement to eclipse.</p></div>
- <div class="section-head"><h3>Add to the Garden</h3><span class="no-score">No XP · no ranking</span></div>
- <div class="card stack">
-   <select id="gardenKind"><option>Person</option><option>Beautiful moment</option><option>Family story</option><option>Song</option><option>Film</option><option>Poem or quote</option><option>Coffee shop</option><option>Lesson from God</option><option>Future family</option><option>Other</option></select>
-   <input id="gardenTitle" placeholder="Name or title"><textarea id="gardenStory" placeholder="Why does this matter? What do you want to remember?"></textarea>
-   <button class="btn primary" id="addGarden">Preserve this memory</button>
- </div>
- <div class="card" style="margin-top:11px"><input id="gardenSearch" placeholder="Search the Garden"><div id="gardenEntries"></div></div>
-</section>
-<section id="ruleView" class="view">
- <div class="hero tag-faith"><div class="eyebrow">Your Rule of Life</div><h2>Return here when emotion, ego, temptation, or confusion clouds the path.</h2><p>This is not a weapon against yourself. It is a living covenant describing how you intend to walk with Christ and steward your life.</p></div>
- <div class="section-head"><h3>Your statements</h3><span>Editable throughout your life</span></div>
- <div class="card stack"><textarea id="ruleInput" placeholder="Write one statement, such as: I seek God before seeking comfort."></textarea><button class="btn primary" id="addRule">Add to my Rule</button><div id="ruleList"></div></div>
-</section>
-
-<section id="settingsView" class="view">
- <div class="section-head"><h3>Settings and data</h3><span>Cloud connected</span></div>
-<div class="health-strip" style="margin-bottom:11px">
-  <div class="health-item"><strong id="healthCloud">—</strong><span>Cloud</span></div>
-  <div class="health-item"><strong id="healthPending">0</strong><span>Pending</span></div>
-  <div class="health-item"><strong id="healthBackup">—</strong><span>Last backup</span></div>
-</div>
-<div class="card" style="margin-bottom:11px"><div class="list-top"><div><strong>Supabase cloud</strong><div class="tiny" id="signedInEmail">Not signed in</div></div><div class="sync-pill"><span class="sync-dot" id="syncDot"></span><span id="syncStatus">Connecting…</span></div></div><div class="tiny" style="margin-top:10px">Every completed action saves instantly. Typed drafts are preserved locally while you write. Cloud sync runs automatically and again when the app closes.</div><button class="btn secondary" id="manualSync" style="width:100%;margin-top:10px">Sync now</button><button class="btn danger" id="signOutButton" style="width:100%;margin-top:8px">Sign out</button></div>
- <div class="card stack">
-  <input id="nameInput" placeholder="Name or nickname">
-  <button class="btn secondary" id="saveName">Save name</button>
- </div>
- <div class="card stack" style="margin-top:11px">
-  <button class="btn secondary" id="exportData">Export private backup</button><label class="btn secondary" style="text-align:center">Import backup<input id="importData" type="file" accept=".json" style="display:none"></label>
-  <button class="btn danger" id="eraseData">Erase all data</button>
-  <div class="tiny">For true cross-device sync, Face ID, notifications, and App Store distribution, this prototype would need a secure backend and native wrapper.</div>
- </div>
- 
-<div class="card" style="margin-top:11px">
-  <h3 style="margin-top:0">Restore points</h3>
-  <p class="tiny">KAIROS keeps recent local snapshots before major changes and manual backups.</p>
-  <button class="btn secondary" id="createRestore" style="width:100%">Create restore point</button>
-  <div id="restoreList"></div>
-</div>
-<div class="card" style="margin-top:11px">
-  <h3 style="margin-top:0">Trash</h3>
-  <p class="tiny">Deleted Garden, Goal, Rule, and archive items stay here until permanently removed.</p>
-  <div id="trashList"></div>
-</div>
-<div class="card" style="margin-top:11px">
-  <h3 style="margin-top:0">Seasonal mode</h3>
-  <select id="seasonMode">
-    <option value="">None</option>
-    <option>Wilderness</option>
-    <option>Fight Camp</option>
-    <option>Financial Reset</option>
-    <option>Career Transition</option>
-    <option>Travel Season</option>
-    <option>Creative Season</option>
-    <option>Sabbath</option>
-    <option>Recovery</option>
-  </select>
-  <textarea id="seasonNote" placeholder="What matters in this season?"></textarea>
-  <button class="btn secondary" id="saveSeason" style="width:100%">Save season</button>
-</div>
-<div class="card" style="margin-top:11px">
-  <h3 style="margin-top:0">Weekly review</h3>
-  <textarea id="weeklyWins" placeholder="Where was I faithful?"></textarea>
-  <textarea id="weeklyDrift" placeholder="Where did I drift, avoid, or overreach?"></textarea>
-  <textarea id="weeklyNext" placeholder="What matters next week?"></textarea>
-  <button class="btn secondary" id="saveWeekly" style="width:100%">Save weekly review</button>
-</div>
-<div class="card" style="margin-top:11px">
-  <h3 style="margin-top:0">Annual review</h3>
-  <textarea id="annualReview" placeholder="What did God teach me? What changed? What do I want to carry forward?"></textarea>
-  <button class="btn secondary" id="saveAnnual" style="width:100%">Save annual review</button>
-</div>
-<div class="card tiny" style="margin-top:11px">
-  <strong>Safety:</strong> heavy or frequent alcohol use can cause dangerous withdrawal. Seek medical guidance instead of abruptly stopping alone. This application supports reflection and organization; it is not medical, addiction-treatment, legal, tax, or investment advice.
- </div>
+  <div id="financeTab" class="systemPanel section" style="display:none">
+    <div class="card stack">
+      <div class="grid2"><select id="finType"><option>Asset</option><option>Debt</option><option>Bill</option><option>Purchase goal</option></select><input id="finName" placeholder="Name"></div>
+      <input id="finAmount" type="number" step="0.01" placeholder="Amount">
+      <textarea id="finNotes" placeholder="Notes, thesis, due date, reason..."></textarea>
+      <button class="btn primary" id="addFinance">Add financial item</button>
+    </div>
+    <div class="section"><div class="list" id="financeList"></div></div>
+  </div>
 </section>
 </main>
 </div>
 
-<nav class="nav"><div class="nav-inner bottom-five">
+<nav class="nav"><div class="nav-inner">
 <button class="active" data-view="todayView"><span>⌂</span>Today</button>
-<button id="cityButton"><span>◫</span>City</button>
-<button id="quickButton"><span class="quick-fab">＋</span>Quick</button>
-<button data-view="archiveView"><span>▣</span>Memento</button>
-<button data-view="settingsView"><span>⚙</span>Settings</button>
+<button data-view="notebookView"><span>⌕</span>Notebook</button>
+<button data-view="peopleView"><span>◌</span>People</button>
+<button data-view="placesView"><span>△</span>Places</button>
+<button data-view="systemsView"><span>⚙</span>Systems</button>
 </div></nav>
 
-
-<div class="modal" id="cityModal"><div class="sheet">
-  <h3>Enter KAIROS</h3>
-  <div class="drawer-grid">
-    <button class="drawer-item city-jump" data-view="faithView"><strong>✝ Sanctuary</strong><div class="tiny">Prayer, Scripture, humility</div></button>
-    <button class="drawer-item city-jump" data-view="battleView"><strong>🛡 Forge</strong><div class="tiny">Sobriety, courage, training</div></button>
-    <button class="drawer-item city-jump" data-view="growthView"><strong>⚒ Workshop</strong><div class="tiny">Skills, goals, organization</div></button>
-    <button class="drawer-item city-jump" data-view="moneyView"><strong>◈ Steward's Hall</strong><div class="tiny">Money, assets, purchases</div></button>
-    <button class="drawer-item city-jump" data-view="worldView"><strong>△ Summit</strong><div class="tiny">Travel and adventure</div></button>
-    <button class="drawer-item city-jump" data-view="studyView"><strong>⌘ Lyceum</strong><div class="tiny">Lessons and study</div></button>
-    <button class="drawer-item city-jump" data-view="gardenView"><strong>❦ Garden</strong><div class="tiny">Beauty and relationships</div></button>
-    <button class="drawer-item city-jump" data-view="ruleView"><strong>☷ Rule of Life</strong><div class="tiny">Your guiding commitments</div></button>
-  </div>
-  <button class="btn secondary" id="closeCity" style="width:100%;margin-top:12px">Close</button>
+<div class="modal" id="entryModal"><div class="sheet">
+  <h3 id="entryModalTitle">Entry</h3>
+  <div id="entryModalBody"></div>
+  <button class="btn secondary" id="closeEntryModal" style="width:100%;margin-top:12px">Close</button>
 </div></div>
-
-<div class="modal" id="quickModal"><div class="sheet quick-sheet">
-  <h3>Quick Add</h3>
-  <select id="quickType">
-    <option value="journal">Journal thought</option>
-    <option value="urge">Urge</option>
-    <option value="prayer">Prayer</option>
-    <option value="garden">Garden memory</option>
-    <option value="expense">Expense note</option>
-    <option value="study">Study note</option>
-    <option value="travel">Travel moment</option>
-  </select>
-  <input id="quickTitle" placeholder="Title">
-  <textarea id="quickBody" placeholder="Write it here..."></textarea>
-  <button class="btn primary" id="saveQuick">Save</button>
-  <button class="btn secondary" id="closeQuick">Cancel</button>
-</div></div>
-
-<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8/dist/umd/supabase.min.js"></script>
 <script>
 const SUPABASE_URL="https://rlgzbofcshtidgvkdfnb.supabase.co";
 const SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJsZ3pib2Zjc2h0aWRndmtkZm5iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ2NjQxMjcsImV4cCI6MjEwMDI0MDEyN30.ZiWbvab1N6QTUXNvwSt7Za1nZYNhjbq0ffU9uZ_MEZo";
-const cloud=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-let cloudUser=null,cloudReady=false,cloudTimer=null,applyingCloud=false,authMode="signin",saveInFlight=false,pendingSave=false;
-function setSyncStatus(text,state=""){const s=document.getElementById("syncStatus"),d=document.getElementById("syncDot");if(s)s.textContent=text;if(d){d.className="sync-dot"+(state?" "+state:"")}}
-function stateTime(obj){return new Date(obj?._updatedAt||0).getTime()||0}
-function markStateChanged(){S._updatedAt=new Date().toISOString()}
-function scheduleCloudSave(delay=500){
- if(!cloudUser||!cloudReady||applyingCloud)return;
- clearTimeout(cloudTimer);
- setSyncStatus("Saving…");
- cloudTimer=setTimeout(()=>saveCloudState(),delay);
-}
-async function saveCloudState(){
- if(!cloudUser||!cloudReady)return;
- if(saveInFlight){pendingSave=true;return}
- saveInFlight=true;pendingSave=false;setSyncStatus("Saving…");
- const snapshot=JSON.parse(JSON.stringify(S));
- const {error}=await cloud.from("kairos_state").upsert({
-   user_id:cloudUser.id,
-   data:snapshot,
-   updated_at:snapshot._updatedAt||new Date().toISOString()
- },{onConflict:"user_id"});
- saveInFlight=false;
- if(error){console.error(error);setSyncStatus("Sync failed","error")}
- else {setSyncStatus("Synced","ok");const h=document.getElementById("healthCloud");if(h)h.textContent="Synced"};
- if(pendingSave)saveCloudState();
-}
-async function loadCloudState(user){
- setSyncStatus("Loading…");
- const {data,error}=await cloud.from("kairos_state").select("data,updated_at").eq("user_id",user.id).maybeSingle();
- if(error){console.error(error);setSyncStatus("Run SQL setup","error");return}
- applyingCloud=true;
- const localCopy=loadState();
- const cloudCopy=data?.data?merge(defaultState,data.data):null;
- const localUpdated=stateTime(localCopy);
- const cloudUpdated=Math.max(stateTime(cloudCopy),new Date(data?.updated_at||0).getTime()||0);
- if(!cloudCopy){
-   S=localCopy;
-   if(!S._updatedAt)markStateChanged();
-   localStorage.setItem("freedomOS",JSON.stringify(S));
-   cloudReady=true;
-   applyingCloud=false;
-   await saveCloudState();
-   return;
- }
- if(localUpdated>cloudUpdated){
-   S=localCopy;
-   localStorage.setItem("freedomOS",JSON.stringify(S));
-   cloudReady=true;
-   applyingCloud=false;
-   await saveCloudState();
-   return;
- }
- S=cloudCopy;
- localStorage.setItem("freedomOS",JSON.stringify(S));
- render();
- applyingCloud=false;cloudReady=true;setSyncStatus("Synced","ok");
-}
-function showAuth(show){document.getElementById("authGate")?.classList.toggle("hidden",!show)}
-async function useSession(session){
- cloudUser=session?.user||null;
- if(cloudUser){
-   showAuth(false);
-   const em=document.getElementById("signedInEmail");
-   if(em)em.textContent=cloudUser.email||"Signed in";
-   await loadCloudState(cloudUser);
- }else{
-   cloudReady=false;showAuth(true);setSyncStatus("Signed out");
- }
-}
-const verses=[
- {ref:"Psalm 51:10",theme:"Renewal",text:"Create in me a clean heart, O God; and renew a right spirit within me."},
- {ref:"Galatians 5:16",theme:"Spirit over flesh",text:"Walk in the Spirit, and ye shall not fulfil the lust of the flesh."},
- {ref:"James 4:10",theme:"Humility",text:"Humble yourselves in the sight of the Lord, and he shall lift you up."},
- {ref:"Philippians 4:8",theme:"Attention",text:"Whatsoever things are true, honest, just, pure, lovely, and of good report—think on these things."},
- {ref:"Matthew 6:34",theme:"Presence",text:"Take therefore no thought for the morrow: for the morrow shall take thought for the things of itself."},
- {ref:"2 Corinthians 12:9",theme:"Grace",text:"My grace is sufficient for thee: for my strength is made perfect in weakness."},
- {ref:"Proverbs 16:18",theme:"Ego",text:"Pride goeth before destruction, and an haughty spirit before a fall."}
-];
-const battleVerses=[
- ["Romans 6:14","Sin shall not have dominion over you: for ye are not under the law, but under grace."],
- ["James 4:7","Submit yourselves therefore to God. Resist the devil, and he will flee from you."],
- ["2 Timothy 1:7","God hath not given us the spirit of fear; but of power, and of love, and of a sound mind."],
- ["Psalm 34:17","The righteous cry, and the Lord heareth, and delivereth them out of all their troubles."],
- ["Matthew 26:41","Watch and pray, that ye enter not into temptation: the spirit indeed is willing, but the flesh is weak."]
-];
-const skillDefs=[
- ["electrician","⚡","Electrician"],["piano","🎹","Piano"],["muaythai","🥊","Muay Thai"],["running","🏃","Running"],
- ["lifting","🏋️","Weightlifting"],["video","🎥","Videography"],["editing","✂️","Editing"],["design","◈","Design"]
-];
-const sobrietyDefs=[["nicotine","🚭","Nicotine"],["weed","🌿","Weed"],["alcohol","🥃","Alcohol"],["porn","🛡️","Porn"]];
-const defaultState={
- name:"",xp:0,xpLog:[],streaks:{nicotine:null,weed:null,alcohol:null,porn:null},resets:[],urges:[],
- dailyChecks:{},presence:{},faith:{},humility:[],wilderness:null,journals:{faith:[],battle:[],growth:[],money:[],travel:[]},
- skills:Object.fromEntries(skillDefs.map(s=>[s[0],{xp:0,last:null,sessions:[]}])),
- goals:[],fears:[],org:[],money:[],wishes:[],travel:[],archive:[],trackers:{electrical:[],piano:[],events:[],clients:[]},routines:{morning:"",evening:""},study:{xp:0,sessions:[],completed:[],notes:{stoicism:[],space:[],quantum:[],chess:[]},chessRating:400,chessPuzzles:[]},calling:{},garden:[],rule:["I seek God before seeking comfort.","I tell the truth, especially when it costs me.","I steward my body without worshipping it.","I pursue excellence without confusing it with worth.","I remain teachable and choose humility over recognition.","I love people more deeply than I manage systems.","I create beautiful things and remain present to God’s creation.","I do difficult things willingly, but I also rest without guilt.","I refuse pornography and substances that seek mastery over me.","I remember that my worth is received, not earned."],trash:[],restorePoints:[],season:{mode:"",note:""},reviews:{weekly:[],annual:[]}
-};
-let S=load(),timer=300,timerInt=null;
-function load(){try{const x=JSON.parse(localStorage.getItem("freedomOS"));return merge(defaultState,x||{})}catch{return structuredClone(defaultState)}}
-function merge(a,b){const out={...a,...b};out.streaks={...a.streaks,...b.streaks};out.dailyChecks={...a.dailyChecks,...b.dailyChecks};out.presence={...a.presence,...b.presence};out.faith={...a.faith,...b.faith};out.journals={...a.journals,...b.journals};out.skills={...a.skills,...b.skills};out.trackers={...a.trackers,...(b.trackers||{})};out.routines={...a.routines,...(b.routines||{})};out.study={...a.study,...(b.study||{}),notes:{...a.study.notes,...(b.study?.notes||{})}};out.calling={...a.calling,...(b.calling||{})};out.garden=b.garden||a.garden;out.rule=b.rule||a.rule;out.trash=b.trash||a.trash;out.restorePoints=b.restorePoints||a.restorePoints;out.season={...a.season,...(b.season||{})};out.reviews={weekly:b.reviews?.weekly||a.reviews.weekly,annual:b.reviews?.annual||a.reviews.annual};return out}
-function save(){markStateChanged();localStorage.setItem("freedomOS",JSON.stringify(S));render();scheduleCloudSave()}
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+let user=null;
+let cache={entries:[],people:[],places:[],inventory:[],habits:[],goals:[],goal_steps:[],finance:[]};
+
+const $=id=>document.getElementById(id);
+function setSync(text,state=""){syncText.textContent=text;syncDot.className="dot"+(state?" "+state:"")}
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
-function dateKey(){return new Date().toISOString().slice(0,10)}
-function addXP(n,label){S.xp+=n;S.xpLog.push({n,label,date:new Date().toISOString()});}
-function daysSince(d){return d?Math.max(0,Math.floor((Date.now()-new Date(d))/86400000)):0}
-function formatMoney(n){return Number(n||0).toLocaleString(undefined,{style:"currency",currency:"USD",maximumFractionDigits:0})}
-function skillStats(sk){
- const base=sk.xp||0,level=Math.floor(base/100)+1,within=base%100;
- const inactive=sk.last?daysSince(sk.last):999;
- const decay=inactive<=7?0:Math.min(15,(inactive-7)*.2);
- const sharp=Math.max(0,100-decay);
- return {level,within,sharp:Math.round(sharp),inactive};
-}
-function modal(html){document.getElementById("sheet").innerHTML=html;document.getElementById("modal").classList.add("open")}
-function closeModal(){document.getElementById("modal").classList.remove("open")}
-document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")closeModal()}
+function arrTags(v){return v.split(",").map(x=>x.trim()).filter(Boolean)}
+function localDateTime(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
+habitStart.value=localDateTime();
 
-function render(){
- document.getElementById("today").textContent=new Date().toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"});
- document.getElementById("heroTitle").textContent=S.name?`${S.name}, become the man your calling requires.`:"Become the man your calling requires.";
- const lines=["Small obedience compounds.","Protect the spirit. Train the body. Master the craft.","Presence is where God meets you.","Do the next right thing without needing applause.","Humility makes room for grace."];
- document.getElementById("dailyLine").textContent=lines[new Date().getDate()%lines.length];
- const level=Math.floor(S.xp/250)+1;document.getElementById("levelLabel").textContent=`Level ${level} · ${S.xp%250}/250`;
- document.getElementById("totalXP").textContent=S.xp;
- document.getElementById("todayXP").textContent=S.xpLog.filter(x=>x.date.slice(0,10)===dateKey()).reduce((a,b)=>a+b.n,0);
- renderRealms();renderDaily();renderPresence();renderSobriety();renderSkills();renderFaith();renderWilderness();renderBattle();renderGoals();renderOrg();renderMoney();renderTravel();renderArchive();renderStudy();renderGarden();renderRule();renderCalling();renderSafety();renderJournals();
- document.getElementById("nameInput").value=S.name||"";
+async function signIn(){authMessage.textContent="Signing in…";const {data,error}=await db.auth.signInWithPassword({email:authEmail.value.trim(),password:authPassword.value});if(error){authMessage.textContent=error.message;return}await start(data.user)}
+async function signUp(){authMessage.textContent="Creating account…";const {data,error}=await db.auth.signUp({email:authEmail.value.trim(),password:authPassword.value});if(error){authMessage.textContent=error.message;return}authMessage.textContent=data.session?"Account created.":"Check your email to confirm your account."}
+signInBtn.onclick=signIn;signUpBtn.onclick=signUp;
+
+async function start(u){user=u;authGate.classList.add("hidden");await loadAll()}
+db.auth.getSession().then(({data})=>data.session?start(data.session.user):null);
+db.auth.onAuthStateChange((_e,s)=>{if(s?.user&&!user)start(s.user)});
+
+async function loadTable(name){
+ const {data,error}=await db.from(name).select("*").eq("user_id",user.id).order("created_at",{ascending:false});
+ if(error){console.error(name,error);setSync("Error","err");return []}
+ return data||[];
+}
+async function loadAll(){
+ setSync("Loading");
+ const names=["entries","people","places","inventory_items","habits","goals","goal_steps","financial_items"];
+ const vals=await Promise.all(names.map(loadTable));
+ [cache.entries,cache.people,cache.places,cache.inventory,cache.habits,cache.goals,cache.goal_steps,cache.finance]=vals;
+ setSync("Synced","ok");renderAll();
+}
+async function insert(table,row){
+ setSync("Saving");
+ const {data,error}=await db.from(table).insert({...row,user_id:user.id}).select().single();
+ if(error){console.error(error);setSync("Save failed","err");alert(error.message);return null}
+ setSync("Synced","ok");return data;
+}
+async function remove(table,id){
+ setSync("Deleting");
+ const {error}=await db.from(table).delete().eq("id",id).eq("user_id",user.id);
+ if(error){alert(error.message);setSync("Delete failed","err");return false}
+ setSync("Synced","ok");return true;
 }
 
-function renderPresence(){
- const items=["Spent quiet time with God","Noticed creation or beauty","Had a real conversation without multitasking","Sat without stimulation for ten minutes","Expressed gratitude to someone","Did something kind without needing recognition"];
- const done=S.presence?.[dateKey()]||[];
- const box=document.getElementById("presenceChecklist");
- if(box) box.innerHTML=items.map((x,i)=>`<label class="check list-item"><input type="checkbox" data-presence="${i}" ${done.includes(i)?"checked":""}><div><strong>${x}</strong><br><span>No XP. This is remembrance, not performance.</span></div></label>`).join("");
- document.querySelectorAll("[data-presence]").forEach(el=>el.onchange=()=>{
-   let arr=S.presence[dateKey()]||[],i=+el.dataset.presence;
-   if(el.checked&&!arr.includes(i))arr.push(i);
-   if(!el.checked)arr=arr.filter(x=>x!==i);
-   S.presence[dateKey()]=arr;save();
+quickSave.onclick=async()=>{
+ if(!quickBody.value.trim())return;
+ const row=await insert("entries",{title:quickTitle.value||"Untitled",body:quickBody.value,section:quickSection.value,topic:quickTopic.value||"",tags:arrTags(quickTags.value),entry_date:new Date().toISOString()});
+ if(row){cache.entries.unshift(row);quickTitle.value=quickBody.value=quickTopic.value=quickTags.value="";renderAll()}
+};
+
+addPerson.onclick=async()=>{
+ if(!personName.value.trim())return;
+ const row=await insert("people",{name:personName.value,relationship:personRelationship.value,met_context:personMet.value,notes:personNotes.value});
+ if(row){cache.people.unshift(row);personName.value=personRelationship.value=personMet.value=personNotes.value="";renderAll()}
+};
+addPlace.onclick=async()=>{
+ if(!placeName.value.trim())return;
+ const row=await insert("places",{name:placeName.value,city_region:placeCity.value,country:placeCountry.value,visit_dates:placeDates.value,details:placeDetails.value});
+ if(row){cache.places.unshift(row);placeName.value=placeCity.value=placeCountry.value=placeDates.value=placeDetails.value="";renderAll()}
+};
+addInventory.onclick=async()=>{
+ if(!invName.value.trim())return;
+ const row=await insert("inventory_items",{category:invCategory.value,name:invName.value,quantity:+invQty.value||1,location:invLocation.value,condition:invCondition.value,cost:+invCost.value||0,next_check:invNext.value,notes:invNotes.value});
+ if(row){cache.inventory.unshift(row);invName.value=invQty.value=invLocation.value=invCondition.value=invCost.value=invNext.value=invNotes.value="";renderAll()}
+};
+addHabit.onclick=async()=>{
+ if(!habitName.value.trim())return;
+ const row=await insert("habits",{name:habitName.value,habit_type:habitType.value,started_at:new Date(habitStart.value||Date.now()).toISOString(),active:true});
+ if(row){cache.habits.unshift(row);habitName.value="";habitStart.value=localDateTime();renderAll()}
+};
+addGoalBtn.onclick=async()=>{
+ if(!goalTitleInput.value.trim())return;
+ const g=await insert("goals",{title:goalTitleInput.value,section:goalSection.value,why:goalWhyInput.value,status:"active"});
+ if(!g)return;cache.goals.unshift(g);
+ for(const [i,text] of goalStepsInput.value.split(",").map(x=>x.trim()).filter(Boolean).entries()){
+   const s=await insert("goal_steps",{goal_id:g.id,title:text,position:i,completed:false});
+   if(s)cache.goal_steps.push(s);
+ }
+ goalTitleInput.value=goalWhyInput.value=goalStepsInput.value="";renderAll();
+};
+addFinance.onclick=async()=>{
+ if(!finName.value.trim())return;
+ const row=await insert("financial_items",{item_type:finType.value,name:finName.value,amount:+finAmount.value||0,notes:finNotes.value});
+ if(row){cache.finance.unshift(row);finName.value=finAmount.value=finNotes.value="";renderAll()}
+};
+
+function renderEntryList(items,target){
+ $(target).innerHTML=items.length?items.map(e=>`<div class="entry">
+  <div class="meta">${esc(e.section)} · ${esc(e.topic||"General")} · ${new Date(e.entry_date||e.created_at).toLocaleString()}</div>
+  <h4>${esc(e.title)}</h4><p>${esc(e.body)}</p>
+  <div>${(e.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+  <div class="entry-actions"><button class="btn secondary openEntry" data-id="${e.id}">Open</button><button class="btn danger deleteEntry" data-id="${e.id}">Delete</button></div>
+ </div>`).join(""):'<div class="empty">Nothing saved yet.</div>';
+ document.querySelectorAll(".openEntry").forEach(b=>b.onclick=()=>openEntry(b.dataset.id));
+ document.querySelectorAll(".deleteEntry").forEach(b=>b.onclick=()=>deleteEntry(b.dataset.id));
+}
+function renderAll(){
+ entryCount.textContent=cache.entries.length;peopleCount.textContent=cache.people.length;placeCount.textContent=cache.places.length;inventoryCount.textContent=cache.inventory.length;habitCount.textContent=cache.habits.length;goalCount.textContent=cache.goals.length;
+ renderEntryList(cache.entries.slice(0,8),"recentEntries");renderSearch();
+ peopleList.innerHTML=cache.people.map(p=>`<div class="list-card"><h4>${esc(p.name)}</h4><p>${esc(p.relationship||"")} ${p.met_context?"· "+esc(p.met_context):""}</p><p>${esc(p.notes||"")}</p></div>`).join("")||'<div class="empty">No people profiles yet.</div>';
+ placesList.innerHTML=cache.places.map(p=>`<div class="list-card"><h4>${esc(p.name)}</h4><p>${esc([p.city_region,p.country,p.visit_dates].filter(Boolean).join(" · "))}</p><p>${esc(p.details||"")}</p></div>`).join("")||'<div class="empty">No places yet.</div>';
+ inventoryList.innerHTML=cache.inventory.map(i=>`<div class="list-card"><h4>${esc(i.name)}</h4><p>${esc(i.category)} · Qty ${i.quantity||1} · ${esc(i.location||"No location")}</p><p>${esc(i.condition||"")} ${i.cost?`· $${Number(i.cost).toFixed(2)}`:""}</p><p>${esc(i.notes||"")}</p></div>`).join("")||'<div class="empty">No inventory items yet.</div>';
+ habitList.innerHTML=cache.habits.map(h=>{const d=Math.max(0,Math.floor((Date.now()-new Date(h.started_at))/86400000));return`<div class="list-card"><h4>${esc(h.name)}</h4><p>${esc(h.habit_type)} · ${d} days</p></div>`}).join("")||'<div class="empty">No habits yet.</div>';
+ goalsList.innerHTML=cache.goals.map(g=>{const steps=cache.goal_steps.filter(s=>s.goal_id===g.id);return`<div class="list-card"><h4>${esc(g.title)}</h4><p>${esc(g.section)} · ${esc(g.why||"")}</p>${steps.map(s=>`<label style="display:block;margin-top:6px"><input type="checkbox" class="goalStepCheck" data-id="${s.id}" ${s.completed?"checked":""}> ${esc(s.title)}</label>`).join("")}</div>`}).join("")||'<div class="empty">No goals yet.</div>';
+ document.querySelectorAll(".goalStepCheck").forEach(c=>c.onchange=()=>toggleGoalStep(c.dataset.id,c.checked));
+ financeList.innerHTML=cache.finance.map(f=>`<div class="list-card"><h4>${esc(f.name)}</h4><p>${esc(f.item_type)} · $${Number(f.amount||0).toFixed(2)}</p><p>${esc(f.notes||"")}</p></div>`).join("")||'<div class="empty">No financial items yet.</div>';
+}
+function renderSearch(){
+ const q=globalSearch.value.toLowerCase(),sec=filterSection.value.toLowerCase(),topic=filterTopic.value.toLowerCase(),person=filterPerson.value.toLowerCase(),place=filterPlace.value.toLowerCase();
+ const items=cache.entries.filter(e=>{
+   const hay=[e.title,e.body,e.section,e.topic,(e.tags||[]).join(" "),e.people_text,e.place_text].join(" ").toLowerCase();
+   return (!q||hay.includes(q))&&(!sec||String(e.section).toLowerCase()===sec)&&(!topic||String(e.topic||"").toLowerCase().includes(topic))&&(!person||String(e.people_text||"").toLowerCase().includes(person))&&(!place||String(e.place_text||"").toLowerCase().includes(place));
  });
- const daily=(S.dailyChecks[dateKey()]||[]).length;
- const output=document.getElementById("outputScore");
- if(output) output.textContent=Math.round(daily/6*100)+"%";
- const f=S.faith[dateKey()];
- const presenceCount=done.length;
- let formation=null;
- if(f) formation=Math.round(((presenceCount/6)*60)+40);
- else if(presenceCount) formation=Math.round((presenceCount/6)*60);
- const formationEl=document.getElementById("formationScore");
- if(formationEl) formationEl.textContent=formation===null?"—":formation+"%";
+ renderEntryList(items,"notebookResults");
 }
-function renderWilderness(){
- const card=document.getElementById("wildernessCard"),status=document.getElementById("wildernessStatus"),details=document.getElementById("wildernessDetails"),btn=document.getElementById("toggleWilderness");
- if(!card)return;
- if(S.wilderness?.active){
-   const end=new Date(S.wilderness.end),left=Math.max(0,Math.ceil((end-Date.now())/86400000));
-   card.classList.add("active");status.textContent=`${left} days remaining`;btn.textContent="End mode";
-   details.innerHTML=`Started ${new Date(S.wilderness.start).toLocaleDateString()}. Commitments: no pornography, nicotine, weed, or alcohol; reduced social media; daily prayer and Scripture; intentional training or recovery; reading; journaling; and one period of silence each day.`;
-   if(left<=0){S.wilderness.active=false;localStorage.setItem("freedomOS",JSON.stringify(S))}
- }else{
-   card.classList.remove("active");status.textContent="Inactive";btn.textContent="Begin";
-   details.textContent="This mode is not punishment. It creates space to hear, repent, recover attention, and return to what matters.";
- }
-}
+[globalSearch,filterSection,filterTopic,filterPerson,filterPlace].forEach(el=>el.addEventListener("input",renderSearch));
+function openEntry(id){const e=cache.entries.find(x=>x.id===id);if(!e)return;entryModalTitle.textContent=e.title;entryModalBody.innerHTML=`<div class="meta">${esc(e.section)} · ${esc(e.topic||"General")}</div><p style="white-space:pre-wrap">${esc(e.body)}</p><div>${(e.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>`;entryModal.classList.add("open")}
+closeEntryModal.onclick=()=>entryModal.classList.remove("open");
+async function deleteEntry(id){if(!confirm("Delete this entry?"))return;if(await remove("entries",id)){cache.entries=cache.entries.filter(x=>x.id!==id);renderAll()}}
+async function toggleGoalStep(id,completed){const {error}=await db.from("goal_steps").update({completed}).eq("id",id).eq("user_id",user.id);if(error){alert(error.message);return}const s=cache.goal_steps.find(x=>x.id===id);if(s)s.completed=completed;renderAll()}
 
-
-function renderRealms(){
- const skills=Object.values(S.skills||{});
- const craft=Math.min(100,Math.round(skills.reduce((a,b)=>a+(b.xp||0),0)/40));
- const warrior=Math.min(100,Math.round(((S.urges?.length||0)*3)+((S.fears||[]).filter(x=>x.done).length*8)+((S.dailyChecks[dateKey()]||[]).length*6)));
- const spirit=Math.min(100,Math.round(((S.presence?.[dateKey()]||[]).length/6*55)+(S.faith?.[dateKey()]?35:0)+(S.humility?.length?10:0)));
- const assets=S.money.filter(x=>x.type==="Asset").reduce((a,b)=>a+b.amount,0),debts=S.money.filter(x=>x.type==="Debt").reduce((a,b)=>a+b.amount,0);
- const steward=Math.max(0,Math.min(100,50+(assets>debts?20:0)+(S.money.length?15:0)+(S.wishes.length?10:0)));
- const adventurer=Math.min(100,(S.travel?.length||0)*8+(S.archive?.filter(x=>x.type==="Adventure").length||0)*5);
- const realms=[["✝","Spirit",spirit],["🛡","Warrior",warrior],["⚒","Craftsman",craft],["◈","Stewardship",steward],["◎","Adventurer",adventurer]];
- const el=document.getElementById("realmGrid");
- if(el)el.innerHTML=realms.map(r=>`<div class="card realm-card"><div class="realm-icon">${r[0]}</div><h4>${r[1]}</h4><div class="realm-score">${r[2]}%</div><div class="progress"><div class="bar" style="width:${r[2]}%"></div></div></div>`).join("");
-}
-function renderArchive(){
- const search=(document.getElementById("archiveSearch")?.value||"").toLowerCase();
- const list=(S.archive||[]).filter(x=>`${x.type} ${x.title} ${x.story}`.toLowerCase().includes(search)).sort((a,b)=>new Date(b.date)-new Date(a.date));
- const timeline=document.getElementById("archiveTimeline");
- if(timeline)timeline.innerHTML=list.length?list.map(x=>`<div class="timeline-item"><time>${new Date(x.date).toLocaleDateString()}</time><strong style="display:block">${esc(x.title)}</strong><span>${esc(x.type)}</span><p>${esc(x.story)}</p></div>`).join(""):`<div class="empty">Your life timeline begins here.</div>`;
- const cfg=[["electrical","electricalList"],["piano","pianoList"],["events","eventList"],["clients","clientList"]];
- cfg.forEach(([k,id])=>{const el=document.getElementById(id);if(el)el.innerHTML=(S.trackers?.[k]||[]).map(x=>`<div class="list-item"><strong>${esc(x.text)}</strong><br><span>${new Date(x.date).toLocaleDateString()}</span></div>`).join("")});
- if(document.getElementById("morningRule"))morningRule.value=S.routines?.morning||"";
- if(document.getElementById("eveningRule"))eveningRule.value=S.routines?.evening||"";
-}
-
-function renderStudy(){ const st=S.study||defaultState.study; const x=document.getElementById("studyXP"),sess=document.getElementById("studySessions"),topics=document.getElementById("studyTopics"); if(x)x.textContent=st.xp||0;if(sess)sess.textContent=(st.sessions||[]).length;if(topics)topics.textContent=(st.completed||[]).length; if(document.getElementById("chessRating"))chessRating.textContent=st.chessRating||400; if(document.getElementById("chessPuzzles"))chessPuzzles.textContent=(st.chessPuzzles||[]).length; ["stoicism","space","quantum","chess"].forEach(path=>{const el=document.getElementById(path+"Notes"),arr=st.notes?.[path]||[];if(el)el.innerHTML=arr.slice().reverse().slice(0,8).map(n=>`<div class="entry"><time>${new Date(n.date).toLocaleString()}</time><p>${esc(n.text)}</p></div>`).join("");});}
-function earnStudyXP(n,label,path){S.study.xp=(S.study.xp||0)+n;S.study.sessions.push({date:new Date().toISOString(),label,path,xp:n});addXP(n,label);}
-
-
-function showView(viewId){
- document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.view===viewId));
- document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
- const target=document.getElementById(viewId);if(target)target.classList.add("active");
- window.scrollTo({top:0,behavior:"smooth"});
-}
-function renderCalling(){
- const value=S.calling?.[dateKey()]||"";
- const display=document.getElementById("callingDisplay");
- if(display&&value)display.textContent=value;
-}
-function renderGarden(){
- const q=(document.getElementById("gardenSearch")?.value||"").toLowerCase();
- const entries=(S.garden||[]).filter(x=>`${x.kind} ${x.title} ${x.story}`.toLowerCase().includes(q));
- const el=document.getElementById("gardenEntries");
- if(el)el.innerHTML=entries.length?entries.map((x,i)=>`<div class="garden-entry"><div class="kind">${esc(x.kind)} · ${new Date(x.date).toLocaleDateString()}</div><strong>${esc(x.title)}</strong><p>${esc(x.story)}</p><button class="btn danger" onclick="removeGarden(${i})">Remove</button></div>`).join(""):`<div class="empty">The Garden is waiting for what you refuse to forget.</div>`;
-}
-function renderRule(){
- const el=document.getElementById("ruleList");
- if(el)el.innerHTML=(S.rule||[]).map((x,i)=>`<div class="rule-line"><div class="rule-number">${String(i+1).padStart(2,"0")}</div><div style="flex:1">${esc(x)}</div><button class="btn danger" onclick="removeRule(${i})">×</button></div>`).join("");
-}
-
-
-function createRestorePoint(label="Automatic snapshot"){
- const snap={id:crypto.randomUUID(),label,date:new Date().toISOString(),data:JSON.parse(JSON.stringify(S))};
- snap.data.restorePoints=[];
- S.restorePoints.unshift(snap);
- S.restorePoints=S.restorePoints.slice(0,10);
- localStorage.setItem("freedomOS",JSON.stringify(S));
-}
-function moveToTrash(kind,item){
- S.trash.unshift({id:crypto.randomUUID(),kind,item,date:new Date().toISOString()});
-}
-function renderSafety(){
- const cloudEl=document.getElementById("healthCloud"),pendingEl=document.getElementById("healthPending"),backupEl=document.getElementById("healthBackup");
- if(cloudEl)cloudEl.textContent=document.getElementById("syncStatus")?.textContent||"—";
- if(pendingEl)pendingEl.textContent=pendingSave?1:0;
- if(backupEl)backupEl.textContent=S.restorePoints?.[0]?new Date(S.restorePoints[0].date).toLocaleDateString():"None";
- const r=document.getElementById("restoreList");
- if(r)r.innerHTML=(S.restorePoints||[]).map((x,i)=>`<div class="restore-item"><strong>${esc(x.label)}</strong><div class="tiny">${new Date(x.date).toLocaleString()}</div><button class="btn secondary" onclick="restorePoint(${i})">Restore</button></div>`).join("")||'<div class="empty">No restore points yet.</div>';
- const t=document.getElementById("trashList");
- if(t)t.innerHTML=(S.trash||[]).map((x,i)=>`<div class="restore-item"><strong>${esc(x.kind)}</strong><div class="tiny">${new Date(x.date).toLocaleString()}</div><button class="btn secondary" onclick="restoreTrash(${i})">Restore</button><button class="btn danger" onclick="deleteTrash(${i})">Delete</button></div>`).join("")||'<div class="empty">Trash is empty.</div>';
- if(document.getElementById("seasonMode"))seasonMode.value=S.season?.mode||"";
- if(document.getElementById("seasonNote"))seasonNote.value=S.season?.note||"";
-}
-window.restorePoint=i=>{
- if(!confirm("Restore this snapshot? Current unsaved changes will be replaced."))return;
- const keep=S.restorePoints;
- S=merge(defaultState,JSON.parse(JSON.stringify(keep[i].data)));
- S.restorePoints=keep;
- save();
- showToast("Restore point loaded");
-};
-window.restoreTrash=i=>{
- const x=S.trash[i];
- if(x.kind==="Garden")S.garden.unshift(x.item);
- else if(x.kind==="Goal")S.goals.unshift(x.item);
- else if(x.kind==="Rule")S.rule.unshift(x.item);
- else if(x.kind==="Memento")S.archive.unshift(x.item);
- S.trash.splice(i,1);save();showToast("Item restored");
-};
-window.deleteTrash=i=>{if(confirm("Delete permanently?")){S.trash.splice(i,1);save()}};
-
-function renderDaily(){
- const items=["Prayer / Scripture","Clean room and reset space","Train or recover intentionally","Eat and hydrate with discipline","Complete one career-building action","No nicotine, weed, alcohol, or porn"];
- const done=S.dailyChecks[dateKey()]||[];
- document.getElementById("disciplineScore").textContent=Math.round(done.length/items.length*100)+"%";
- document.getElementById("dailyChecklist").innerHTML=items.map((x,i)=>`<label class="check list-item"><input type="checkbox" data-daily="${i}" ${done.includes(i)?"checked":""}><div><strong>${x}</strong><br><span>${i===0?"Seek God before stimulation.":i===1?"External order supports internal clarity.":i===2?"Progress includes wise recovery.":"Keep your word today."}</span></div></label>`).join("");
- document.querySelectorAll("[data-daily]").forEach(el=>el.onchange=()=>{let arr=S.dailyChecks[dateKey()]||[];const i=+el.dataset.daily;if(el.checked&&!arr.includes(i)){arr.push(i);addXP(5,"Daily discipline")}if(!el.checked)arr=arr.filter(x=>x!==i);S.dailyChecks[dateKey()]=arr;save()});
-}
-function streakText(d){if(!d)return["Not started","Set start date"];let days=daysSince(d),hrs=Math.floor((Date.now()-new Date(d))%86400000/3600000);return days?[`${days} day${days===1?"":"s"}`,`${hrs} additional hours`]:[`${hrs} hours`,"Building day one"]}
-function renderSobriety(){
- document.getElementById("sobrietyGrid").innerHTML=sobrietyDefs.map(([id,ic,n])=>{let [a,b]=streakText(S.streaks[id]);return`<div class="card habit"><div>${ic}</div><h4>${n}</h4><div class="streak">${a}</div><div class="sub">${b}</div><div class="actions"><button class="btn secondary" onclick="setStreak('${id}')">${S.streaks[id]?"Edit":"Start"}</button><button class="btn danger" onclick="resetStreak('${id}')" ${S.streaks[id]?"":"disabled"}>Reset</button></div></div>`}).join("");
-}
-window.setStreak=id=>modal(`<h3>Set ${esc(sobrietyDefs.find(x=>x[0]===id)[2])} freedom date</h3><input id="streakDate" type="datetime-local"><div class="row" style="margin-top:12px"><button class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveStreak('${id}')">Save</button></div>`);
-window.saveStreak=id=>{const v=document.getElementById("streakDate").value;if(v){S.streaks[id]=new Date(v).toISOString();save()}closeModal()}
-window.resetStreak=id=>modal(`<h3>Reset ${sobrietyDefs.find(x=>x[0]===id)[2]} streak?</h3><p class="tiny">Record honestly, learn, and begin again immediately.</p><textarea id="resetWhy" placeholder="What triggered this, and what changes next?"></textarea><div class="row" style="margin-top:12px"><button class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn danger" onclick="confirmReset('${id}')">Reset now</button></div>`);
-window.confirmReset=id=>{S.resets.push({id,date:new Date().toISOString(),note:document.getElementById("resetWhy").value});S.streaks[id]=new Date().toISOString();save();closeModal()}
-
-function renderSkills(){
- const cards=skillDefs.map(([id,ic,n])=>{let st=skillStats(S.skills[id]);return`<div class="card skill-card"><div class="skill-head"><div><span class="skill-icon">${ic}</span> <strong>${n}</strong></div><div class="skill-level">Lv ${st.level}</div></div><div class="skill-meta"><span>${S.skills[id].xp} mastery XP</span><span>${st.sharp}% sharp</span></div><div class="progress"><div class="bar" style="width:${st.within}%"></div></div><div class="actions"><button class="btn primary" onclick="logSkill('${id}',15)">Practice · 15</button><button class="btn secondary" onclick="logSkill('${id}',30)">Deep work · 30</button></div></div>`}).join("");
- document.getElementById("skillsGrid").innerHTML=cards;document.getElementById("skillPreview").innerHTML=cards;
-}
-window.logSkill=(id,xp)=>modal(`<h3>Log ${skillDefs.find(x=>x[0]===id)[2]}</h3><textarea id="skillNote" placeholder="What did you practice or learn?"></textarea><div class="row" style="margin-top:12px"><button class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="confirmSkill('${id}',${xp})">Add ${xp} XP</button></div>`);
-window.confirmSkill=(id,xp)=>{S.skills[id].xp+=xp;S.skills[id].last=new Date().toISOString();S.skills[id].sessions.push({xp,note:document.getElementById("skillNote").value,date:new Date().toISOString()});addXP(xp,skillDefs.find(x=>x[0]===id)[2]);save();closeModal()}
-
-function renderFaith(){
- const v=verses[new Date().getDate()%verses.length];verseRef.textContent=v.ref;verseTheme.textContent=v.theme;verseText.textContent=v.text;
- const f=S.faith[dateKey()]||{};gratitude.value=f.gratitude||"";humility.value=f.humility||"";surrender.value=f.surrender||"";obedience.value=f.obedience||"";
-}
-saveFaith.onclick=()=>{const already=!!S.faith[dateKey()];S.faith[dateKey()]={gratitude:gratitude.value,humility:humility.value,surrender:surrender.value,obedience:obedience.value,date:new Date().toISOString()};if(!already)addXP(20,"Spiritual inventory");save()}
-function renderBattle(){
- battleVersesEl=document.getElementById("battleVerses");battleVersesEl.innerHTML=battleVerses.map(v=>`<div class="verse"><strong>${v[0]}</strong><p>${v[1]}</p></div>`).join("");
- fearList.innerHTML=S.fears.length?S.fears.map((f,i)=>`<div class="card"><div class="list-top"><strong>${esc(f.title)}</strong><span>${f.done?"Conquered":"Active"} · ${f.xp} XP</span></div><p class="tiny">${esc(f.action)}</p>${f.done?"":`<button class="btn primary" onclick="completeFear(${i})">I did it</button>`}</div>`).join(""):`<div class="empty">Add the fear you are ready to walk toward.</div>`;
-}
-addFear.onclick=()=>{if(!fearTitle.value.trim())return;S.fears.push({title:fearTitle.value,action:fearAction.value,xp:+fearDifficulty.value,done:false});fearTitle.value=fearAction.value="";save()}
-window.completeFear=i=>{if(!S.fears[i].done){S.fears[i].done=true;addXP(S.fears[i].xp,"Courage challenge");save()}}
-startTimer.onclick=()=>{if(timerInt)return;timerInt=setInterval(()=>{timer--;updateTimer();if(timer<=0){clearInterval(timerInt);timerInt=null;alert("The wave passed. Choose freedom again.")}},1000)}
-resetTimer.onclick=()=>{clearInterval(timerInt);timerInt=null;timer=300;updateTimer()}
-function updateTimer(){document.getElementById("timer").textContent=`${String(Math.floor(timer/60)).padStart(2,"0")}:${String(timer%60).padStart(2,"0")}`}
-logUrge.onclick=()=>{const trigger=prompt("What triggered the urge?")||"";S.urges.push({trigger,date:new Date().toISOString()});addXP(15,"Urge survived");save()}
-
-function renderGoals(){
- goalList.innerHTML=S.goals.length?S.goals.map((g,i)=>{let done=g.steps.filter(s=>s.done).length,pct=g.steps.length?done/g.steps.length*100:0;return`<div class="card tag-goal"><div class="list-top"><strong>${esc(g.title)}</strong><span>${done}/${g.steps.length} steps</span></div><p class="tiny">${esc(g.why)}</p><div class="progress"><div class="bar" style="width:${pct}%"></div></div><div style="margin-top:9px">${g.steps.map((s,j)=>`<label class="check list-item"><input type="checkbox" onchange="goalStep(${i},${j},this.checked)" ${s.done?"checked":""}><div><strong>${esc(s.text)}</strong><br><span>${s.done?"Completed · 20 XP":"Next proof point"}</span></div></label>`).join("")}</div></div>`}).join(""):`<div class="empty">Build the first ladder toward a meaningful goal.</div>`;
-}
-addGoal.onclick=()=>{if(!goalTitle.value.trim())return;S.goals.push({title:goalTitle.value,why:goalWhy.value,steps:goalSteps.value.split(",").map(x=>x.trim()).filter(Boolean).map(text=>({text,done:false}))});goalTitle.value=goalWhy.value=goalSteps.value="";save()}
-window.goalStep=(i,j,on)=>{let s=S.goals[i].steps[j];if(on&&!s.done)addXP(20,"Goal step");s.done=on;save()}
-function renderOrg(){
- const groups={};S.org.forEach((x,i)=>(groups[x.category]??=[]).push({...x,i}));
- orgList.innerHTML=Object.keys(groups).length?Object.entries(groups).map(([cat,items])=>`<div class="card tag-order"><h4>${cat}</h4>${items.map(x=>`<label class="check list-item"><input type="checkbox" onchange="toggleOrg(${x.i},this.checked)" ${x.done?"checked":""}><div><strong>${esc(x.text)}</strong><br><span>${x.done?"Complete":"Open inventory item"}</span></div></label>`).join("")}</div>`).join(""):`<div class="empty">Your inventories and systems will appear here.</div>`;
-}
-addOrg.onclick=()=>{if(!orgItem.value.trim())return;S.org.push({category:orgCategory.value,text:orgItem.value,done:false});orgItem.value="";save()}
-window.toggleOrg=(i,on)=>{if(on&&!S.org[i].done)addXP(5,"Organization");S.org[i].done=on;save()}
-
-function renderMoney(){
- const assets=S.money.filter(x=>x.type==="Asset").reduce((a,b)=>a+b.amount,0),debts=S.money.filter(x=>x.type==="Debt").reduce((a,b)=>a+b.amount,0);
- assetsTotal.textContent=formatMoney(assets);debtsTotal.textContent=formatMoney(debts);netWorth.textContent=formatMoney(assets-debts);
- moneyList.innerHTML=S.money.map((x,i)=>`<div class="list-item"><div class="list-top"><strong>${esc(x.name)}</strong><span>${x.type}</span></div><div class="list-top"><span>${formatMoney(x.amount)}</span><button class="btn danger" onclick="removeMoney(${i})">Remove</button></div></div>`).join("");
- wishList.innerHTML=S.wishes.map((x,i)=>{let p=x.cost?Math.min(100,x.saved/x.cost*100):0;return`<div class="list-item"><div class="list-top"><strong>${esc(x.name)}</strong><span>${formatMoney(x.saved)} / ${formatMoney(x.cost)}</span></div><div class="progress"><div class="bar" style="width:${p}%"></div></div><p class="tiny">${esc(x.reason)}</p></div>`}).join("");
-}
-addMoney.onclick=()=>{if(!moneyName.value.trim())return;S.money.push({type:moneyType.value,name:moneyName.value,amount:+moneyAmount.value||0});moneyName.value=moneyAmount.value="";save()}
-window.removeMoney=i=>{S.money.splice(i,1);save()}
-addWish.onclick=()=>{if(!wishName.value.trim())return;S.wishes.push({name:wishName.value,cost:+wishCost.value||0,saved:+wishSaved.value||0,reason:wishReason.value});wishName.value=wishCost.value=wishSaved.value=wishReason.value="";save()}
-
-function renderTravel(){
- travelList.innerHTML=S.travel.length?S.travel.map(x=>`<div class="card tag-travel"><div class="list-top"><strong>${esc(x.title)}</strong><span>${esc(x.type)} · ${new Date(x.date).toLocaleDateString()}</span></div><div class="tiny">${esc(x.location)}</div><p style="white-space:pre-wrap">${esc(x.story)}</p></div>`).join(""):`<div class="empty">Your map begins with the first memory.</div>`;
-}
-addTravel.onclick=()=>{if(!travelTitle.value.trim())return;S.travel.unshift({type:travelType.value,title:travelTitle.value,location:travelLocation.value,story:travelStory.value,date:new Date().toISOString()});addXP(10,"Travel memory");travelTitle.value=travelLocation.value=travelStory.value="";save()}
-
-function renderJournals(){
- ["faith","battle","growth","money","travel"].forEach(type=>{
-  const el=document.getElementById(type+"Entries"),arr=S.journals[type]||[];
-  el.innerHTML=arr.slice().reverse().slice(0,8).map(e=>`<div class="entry"><time>${new Date(e.date).toLocaleString()}</time><p>${esc(e.text)}</p></div>`).join("");
- })
-}
-document.querySelectorAll("[data-journal]").forEach(b=>b.onclick=()=>{const type=b.dataset.journal,ta=document.getElementById(type+"Journal");if(!ta.value.trim())return;S.journals[type].push({text:ta.value,date:new Date().toISOString()});ta.value="";addXP(5,`${type} journal`);save()})
-
-growthTabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{growthTabs.querySelectorAll("button").forEach(x=>{x.className="btn secondary"});b.className="btn primary active";["skills","goals","organization"].forEach(t=>document.getElementById(t+"Tab").style.display=t===b.dataset.tab?"block":"none")})
-
-saveHumility.onclick=()=>{
- const entry={date:new Date().toISOString(),validation:validationCheck.value,love:loveCheck.value,repentance:repentanceCheck.value,hidden:hiddenGoodCheck.value};
- S.humility.push(entry);
- validationCheck.value=loveCheck.value=repentanceCheck.value=hiddenGoodCheck.value="";
- save();
-};
-toggleWilderness.onclick=()=>{
- if(S.wilderness?.active){
-   if(confirm("End Wilderness Mode now?")){S.wilderness.active=false;save()}
- }else{
-   const days=+wildernessDays.value,start=new Date(),end=new Date(start.getTime()+days*86400000);
-   S.wilderness={active:true,start:start.toISOString(),end:end.toISOString(),days};
-   save();
- }
-};
-
-document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
-saveHumility.onclick=()=>{
- const entry={date:new Date().toISOString(),validation:validationCheck.value,love:loveCheck.value,repentance:repentanceCheck.value,hidden:hiddenGoodCheck.value};
- S.humility.push(entry);
- validationCheck.value=loveCheck.value=repentanceCheck.value=hiddenGoodCheck.value="";
- save();
-};
-toggleWilderness.onclick=()=>{
- if(S.wilderness?.active){
-   if(confirm("End Wilderness Mode now?")){S.wilderness.active=false;save()}
- }else{
-   const days=+wildernessDays.value,start=new Date(),end=new Date(start.getTime()+days*86400000);
-   S.wilderness={active:true,start:start.toISOString(),end:end.toISOString(),days};
-   save();
- }
-};
-
-document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(b.dataset.view).classList.add("active");scrollTo({top:0,behavior:"smooth"})})
-
-addArchive.onclick=()=>{
- if(!archiveTitle.value.trim())return;
- S.archive.unshift({type:archiveType.value,title:archiveTitle.value,date:archiveDate.value||new Date().toISOString(),story:archiveStory.value});
- addXP(10,"Life archive");
- archiveTitle.value=archiveStory.value="";archiveDate.value="";
- save();
-};
-archiveSearch.oninput=renderArchive;
-function addTracker(key,input){
- if(!input.value.trim())return;
- S.trackers[key].unshift({text:input.value,date:new Date().toISOString()});
- input.value="";addXP(5,"Tracker progress");save();
-}
-addElectrical.onclick=()=>addTracker("electrical",electricalTopic);
-addPianoSong.onclick=()=>addTracker("piano",pianoSong);
-addEvent.onclick=()=>addTracker("events",eventTitle);
-addClient.onclick=()=>addTracker("clients",clientTitle);
-saveMorning.onclick=()=>{S.routines.morning=morningRule.value;save()};
-saveEvening.onclick=()=>{S.routines.evening=eveningRule.value;save()};
-voiceNote.onclick=()=>alert("Voice journaling requires the native iPhone build for reliable long-term storage. The button is reserved in the design.");
-
-studyTabs.querySelectorAll("button").forEach(b=>b.onclick=()=>{studyTabs.querySelectorAll("button").forEach(x=>x.className="btn secondary");b.className="btn primary active";document.querySelectorAll(".study-panel").forEach(p=>p.classList.remove("active"));document.getElementById(b.dataset.study+"Study").classList.add("active");});
-document.querySelectorAll(".complete-topic").forEach(b=>b.onclick=()=>{const key=b.dataset.path+":"+b.dataset.topic;if(!S.study.completed.includes(key)){S.study.completed.push(key);earnStudyXP(15,"Study lesson",b.dataset.path);save()}else alert("You already completed this lesson.");});
-document.querySelectorAll(".study-note").forEach(b=>b.onclick=()=>{const path=b.dataset.path,ta=document.getElementById(path+"Note");if(!ta.value.trim())return;S.study.notes[path].push({text:ta.value,date:new Date().toISOString()});ta.value="";earnStudyXP(5,"Study notes",path);save();});
-if(document.getElementById("quantumFlashcard"))quantumFlashcard.onclick=()=>quantumFlashcard.classList.toggle("revealed");
-if(document.getElementById("logChess"))logChess.onclick=()=>{if(chessRatingInput.value)S.study.chessRating=+chessRatingInput.value;if(chessPuzzleInput.value.trim())S.study.chessPuzzles.push({text:chessPuzzleInput.value,date:new Date().toISOString()});chessRatingInput.value=chessPuzzleInput.value="";earnStudyXP(10,"Chess study","chess");save();};
-
-
-gateDate.textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
-enterKairos.onclick=()=>{const text=callingInput.value.trim();if(text)S.calling[dateKey()]=text;save();entryGate.classList.add("hidden");};
-skipGate.onclick=()=>entryGate.classList.add("hidden");
-document.querySelectorAll(".city-link").forEach(b=>b.onclick=()=>showView(b.dataset.view));
-addGarden.onclick=()=>{if(!gardenTitle.value.trim())return;S.garden.unshift({kind:gardenKind.value,title:gardenTitle.value,story:gardenStory.value,date:new Date().toISOString()});gardenTitle.value=gardenStory.value="";save();};
-gardenSearch.oninput=renderGarden;
-window.removeGarden=i=>{if(confirm("Move this Garden entry to Trash?")){moveToTrash("Garden",S.garden[i]);S.garden.splice(i,1);save()}};
-addRule.onclick=()=>{const text=ruleInput.value.trim();if(!text)return;S.rule.push(text);ruleInput.value="";save();};
-window.removeRule=i=>{if(confirm("Move this Rule statement to Trash?")){moveToTrash("Rule",S.rule[i]);S.rule.splice(i,1);save()}};
-
-
-signInTab.onclick=()=>{authMode="signin";signInTab.className="btn primary active";signUpTab.className="btn secondary";authSubmit.textContent="Sign in";authPassword.autocomplete="current-password";authMessage.textContent=""};
-signUpTab.onclick=()=>{authMode="signup";signUpTab.className="btn primary active";signInTab.className="btn secondary";authSubmit.textContent="Create account";authPassword.autocomplete="new-password";authMessage.textContent=""};
-authSubmit.onclick=async()=>{
- const email=authEmail.value.trim(),password=authPassword.value;
- if(!email||password.length<8){authMessage.textContent="Enter your email and a password of at least 8 characters.";return}
- authSubmit.disabled=true;authMessage.textContent=authMode==="signup"?"Creating account…":"Signing in…";
- const result=authMode==="signup"?await cloud.auth.signUp({email,password}):await cloud.auth.signInWithPassword({email,password});
- authSubmit.disabled=false;
- if(result.error){authMessage.textContent=result.error.message;return}
- if(authMode==="signup"&&!result.data.session){authMessage.textContent="Account created. Check your email to confirm it, then sign in."}
- else{authMessage.textContent="Success.";await useSession(result.data.session)}
-};
-signOutButton.onclick=async()=>{await saveCloudState();await cloud.auth.signOut();showAuth(true)};
-manualSync.onclick=async()=>{markStateChanged();localStorage.setItem("freedomOS",JSON.stringify(S));await saveCloudState();showToast("KAIROS synced")};
-cloud.auth.getSession().then(({data})=>useSession(data.session));
-cloud.auth.onAuthStateChange((_event,session)=>{if((session?.user?.id||null)!==(cloudUser?.id||null))useSession(session)});
-
-const draftFields=["gratitude","humility","surrender","obedience","faithJournal","battleJournal","growthJournal","moneyJournal","travelJournal","gardenStory","ruleInput","reasons","checkinNote","morningRule","eveningRule"];
-function saveDrafts(){
- const drafts={};
- draftFields.forEach(id=>{const el=document.getElementById(id);if(el&&el.value)drafts[id]=el.value});
- localStorage.setItem("kairosDrafts",JSON.stringify(drafts));
-}
-function restoreDrafts(){
- try{
-   const drafts=JSON.parse(localStorage.getItem("kairosDrafts")||"{}");
-   Object.entries(drafts).forEach(([id,value])=>{const el=document.getElementById(id);if(el&&!el.value)el.value=value});
- }catch{}
-}
-document.addEventListener("input",e=>{
- if(e.target.matches("textarea,input[type='text'],input[type='number'],input[type='date'],input[type='datetime-local'],select"))saveDrafts();
-});
-document.addEventListener("change",saveDrafts);
-window.addEventListener("pagehide",()=>{saveDrafts();if(cloudUser&&cloudReady)saveCloudState()});
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){saveDrafts();if(cloudUser&&cloudReady)saveCloudState()}});
-setInterval(()=>{if(cloudUser&&cloudReady)saveCloudState()},30000);
-setTimeout(restoreDrafts,100);
-
-
-
-cityButton.onclick=()=>document.getElementById("cityModal").classList.add("open");
-closeCity.onclick=()=>document.getElementById("cityModal").classList.remove("open");
-document.querySelectorAll(".city-jump").forEach(b=>b.onclick=()=>{document.getElementById("cityModal").classList.remove("open");showView(b.dataset.view)});
-quickButton.onclick=()=>document.getElementById("quickModal").classList.add("open");
-closeQuick.onclick=()=>document.getElementById("quickModal").classList.remove("open");
-saveQuick.onclick=()=>{
- const type=quickType.value,title=quickTitle.value.trim()||type,body=quickBody.value.trim();
- if(!body){showToast("Write something first");return}
- createRestorePoint("Before Quick Add");
- if(type==="garden")S.garden.unshift({kind:"Quick memory",title,story:body,date:new Date().toISOString()});
- else if(type==="urge"){S.urges.push({trigger:body,date:new Date().toISOString()});addXP(15,"Urge survived")}
- else if(type==="travel")S.travel.unshift({type:"Moment",title,location:"",story:body,date:new Date().toISOString()});
- else if(type==="study"){S.journals.growth.push({text:`${title}: ${body}`,date:new Date().toISOString()});addXP(5,"Study note")}
- else if(type==="expense")S.journals.money.push({text:`${title}: ${body}`,date:new Date().toISOString()});
- else if(type==="prayer")S.journals.faith.push({text:`${title}: ${body}`,date:new Date().toISOString()});
- else S.journals.growth.push({text:`${title}: ${body}`,date:new Date().toISOString()});
- quickTitle.value=quickBody.value="";document.getElementById("quickModal").classList.remove("open");save();showToast("Saved");
-};
-createRestore.onclick=()=>{createRestorePoint("Manual restore point");save();showToast("Restore point created")};
-saveSeason.onclick=()=>{S.season={mode:seasonMode.value,note:seasonNote.value};save();showToast("Season saved")};
-saveWeekly.onclick=()=>{S.reviews.weekly.unshift({date:new Date().toISOString(),wins:weeklyWins.value,drift:weeklyDrift.value,next:weeklyNext.value});weeklyWins.value=weeklyDrift.value=weeklyNext.value="";save();showToast("Weekly review saved")};
-saveAnnual.onclick=()=>{if(!annualReview.value.trim())return;S.reviews.annual.unshift({date:new Date().toISOString(),text:annualReview.value});annualReview.value="";save();showToast("Annual review saved")};
-
-saveName.onclick=()=>{S.name=nameInput.value.trim();save()}
-exportData.onclick=()=>{createRestorePoint("Before export");const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="KAIROS-backup.json";a.click();URL.revokeObjectURL(a.href)}
-importData.onchange=async()=>{const file=importData.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());S=merge(defaultState,parsed);save();alert("Backup imported successfully.");}catch(e){alert("That backup could not be read.");}importData.value=""};eraseData.onclick=()=>{if(confirm("Erase every streak, entry, goal, financial item, and memory?")){localStorage.removeItem("freedomOS");S=structuredClone(defaultState);save()}}
-if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-render();
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(b.dataset.view).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})});
+document.querySelectorAll(".systemTab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".systemTab").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".systemPanel").forEach(x=>x.style.display="none");$(b.dataset.tab+"Tab").style.display="block"});
 </script>
 </body>
 </html>
